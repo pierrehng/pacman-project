@@ -1,0 +1,10 @@
+Objectif du sprint :
+Mise en place de l'espace Gitlab et étude du code fourni
+
+Points à traiter :
+
+• Relier Eclipse à Gitlab (pour l'instant https et SSH conduisent à une erreur de connexion)
+• Voir comment fonctionne le module java.awt.event.KeyListener
+• Chercher comment on peut relier les commandes entrées par le joueur aux déplacements en jeu 
+• Commencer à manipuler JPanel et à construire l'image de jeu
+• Se renseigner sur la classe Graphics2D

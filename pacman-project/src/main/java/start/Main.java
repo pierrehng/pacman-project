@@ -1,3 +1,5 @@
+/* test */
+
 package start;
 
 import model.PacmanPainter;

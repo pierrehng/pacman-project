@@ -5,24 +5,37 @@ https://stackoverflow.com/questions/24304759/how-to-add-gitlab-repository-in-ecl
 Objectif du sprint :
 Mise en place de l'espace Gitlab et étude du code fourni
 
-Points à traiter :
+Organisation des tâches pour le premier sprint :
 
-• Relier Eclipse à Gitlab (pour l'instant https et SSH conduisent à une erreur de connexion)
-• Voir comment fonctionne le module java.awt.event.KeyListener
-• Chercher comment on peut relier les commandes entrées par le joueur aux déplacements en jeu 
-• Commencer à manipuler JPanel et à construire l'image de jeu
-• Se renseigner sur la classe Graphics2D
+I. Mise en place de l'espace de Gitlab
+• Relier Eclipse à Gitlab si possible
+• Sinon réussir à commit depuis un terminal
+
+II. Choix du jeu
+• A priori, on se base sur le jeu Pacman pour lequel on nous a donné des fichiers.
+• Réfléchir à ce qu'on peut faire pour personnaliser le jeu. (Pouvoirs, téléportation, difficulté, vitesse variable ?)
+
+III. Implémenter des fonctionnalités
+
+Aspects classés par ordre de priorité :
+
+1 • Génération du labyrinthe
+    - Gestion de l'affichage
+    - Génération des murs
+    - Physique du jeu : avatar/ennemis bloqués si au contact d'un mur
+
+2 • Avatar du joueur
+    - Déplacements choisis par le joueur
+
+3 • Ennemis
+    - Pour le moment essayer d'implémenter un mouvement aléatoire
+
+4 • Interactions joueur/ennemi
+    - Le joueur perd s'il est touché par un ennemi
+    - Eventuellement prévoir un pouvoir qui permet au joueur de tuer les ennemis au contact pour quelques secondes
 
 A AJOUTER POUR 10/10 SOIR:
 Qui fait quoi ?
 Comment doivent se passer les sprints ?
 Comment doit-on concevoir le projet ?
-Gestion des classes 
-
-Tâche principale 1
-    - Sous-tâche 1
-    - Sous-tâche 2
-    - Sous-tâche 3
-    ...
-    
-    blablabla
+Gestion des classes

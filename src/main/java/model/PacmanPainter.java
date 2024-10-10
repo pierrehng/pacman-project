@@ -1,0 +1,101 @@
+package model;
+
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+
+import engine.GamePainter;
+
+/**
+ * @author Horatiu Cirstea, Vincent Thomas
+ *
+ * afficheur graphique pour le game
+ * 
+ */
+public class PacmanPainter implements GamePainter {
+	
+
+	/**
+	 * la taille des cases
+	 */
+	protected static final int WIDTH = 20;
+	protected static final int HEIGHT = 20;
+	
+	/**
+	 * Creation du labyrinthe
+	 */
+	
+	private Labyrinth labyrinth;
+
+	/**
+	 * appelle constructeur parent
+	 * 
+	 * @param game
+	 *            le jeutest a afficher
+	 */
+	public PacmanPainter(Labyrinth labyrinth) { // Il faudra certainement ajouter le joueur et les monstres ici
+        this.labyrinth = labyrinth;
+    }
+	
+	
+	/**
+	 * methode redefinie de Afficheur retourne une image du jeu
+	 */
+	@Override
+	public void draw(BufferedImage im) {
+		
+		// Certainement a retirer et remplacer par l'affichage des coordonnees du joueur
+		Graphics2D crayon = (Graphics2D) im.getGraphics();
+		crayon.setColor(Color.orange);
+		crayon.fillOval(360,180,18,18);
+		
+		Color darkb1 = new Color(0, 23, 50);
+		Color darkb2 = new Color(0, 23, 80);
+		
+		for (int l=0; l<labyrinth.getHeight(); l++) {
+            for (int c=0; c<labyrinth.getWidth(); c++) {
+                if (labyrinth.getCellType(l, c) >= 1) { // mur
+                	
+                	if ((c+l)%2 == 0) {
+	                    crayon.setColor(darkb1);
+	                    crayon.fillRect(c * WIDTH, l * HEIGHT, WIDTH, HEIGHT); // Décalage n°c * L, n°l * H, taille de cellule L * H
+                	}
+                	else {
+                		crayon.setColor(darkb2);
+	                    crayon.fillRect(c * WIDTH, l * HEIGHT, WIDTH, HEIGHT); // Décalage n°c * L, n°l * H, taille de cellule L * H
+                	}
+                }
+                
+                if (labyrinth.getCellType(l, c) == 2) { // mur + petite decoration simple
+                	
+                	// Premier carre
+                	int decoSize = WIDTH/3;
+                	int decox = c*WIDTH + WIDTH/3;
+                	int decoy = l*HEIGHT + HEIGHT/3;
+
+	                crayon.setColor(Color.blue);
+	                crayon.fillRect(decox,decoy,decoSize,decoSize);
+	                
+	                // Deuxieme carre plus petit qui recouvre le premier
+	                decoSize = WIDTH/5;
+                	decox = c*WIDTH + 2*WIDTH/5;
+                	decoy = l*HEIGHT + 2*HEIGHT/5;
+	                
+	                crayon.setColor(darkb2);
+	                crayon.fillRect(decox,decoy,decoSize,decoSize);
+                }
+            }
+        }
+	}
+
+	@Override
+	public int getWidth() {
+		return WIDTH;
+	}
+
+	@Override
+	public int getHeight() {
+		return HEIGHT;
+	}
+
+}

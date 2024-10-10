@@ -37,3 +37,16 @@ Comment doivent se passer les sprints ?
 Comment doit-on concevoir le projet ?
 Gestion des classes
 
+Organisation des tâches :
+Constitution de deux équipes de 2 : Robin et Adrien / Pierre et Léo.
+Chaque équipe travaillera sur un aspect important du projet. Des réunions auront lieu occasionnellement, en fonction du besoin, et particulièrement en cas de problème.
+
+Répartition du travail :
+
+La mise en place de Gitlab et le choix du jeu ont été étudiés par toute l'équipe.
+
+Concernant le code du projet :
+
+- Robin et Adrien s'occupent du plateau de jeu
+- Pierre et Léo s'occupent de l'avatar et de ses mouvements.
+- Nous mettrons nos résultats en commun pour commencer à étudier la physique du jeu. Si nous avons suffisament de temps, nous     pourrons alors nous occuper de la création des ennemis.

@@ -49,8 +49,8 @@ public class DrawingPanel extends JPanel {
 	 */
 	public DrawingPanel(GamePainter painter) {
 		super();
-		this.width = painter.getWidth();
-		this.height = painter.getHeight();
+		this.width = 25*painter.getWidth();
+		this.height = 24*painter.getHeight();
 		this.setPreferredSize(new Dimension(this.width, this.height));
 		this.painter=painter;
 

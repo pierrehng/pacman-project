@@ -1,7 +1,8 @@
-/* Ceci est un testgggxdxd :D */
+/* Ceci est un test :D*/
 
 package start;
 
+import model.Labyrinth;
 import model.PacmanPainter;
 import engine.GameEngineGraphical;
 import model.PacmanController;
@@ -16,7 +17,8 @@ public class Main {
 
 		// creation du jeu particulier et de son afficheur
 		PacmanGame game = new PacmanGame("helpFilePacman.txt");
-		PacmanPainter painter = new PacmanPainter();
+		Labyrinth labyrinth = new Labyrinth();
+		PacmanPainter painter = new PacmanPainter(labyrinth);
 		PacmanController controller = new PacmanController();
 
 		// classe qui lance le moteur de jeu generique

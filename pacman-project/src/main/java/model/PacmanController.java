@@ -5,10 +5,8 @@ import java.awt.event.KeyEvent;
 import engine.Cmd;
 import engine.GameController;
 
-
 /**
- * @author Horatiu Cirstea, Vincent Thomas
- *
+ * 
  * controleur de type KeyListener
  * 
  */
@@ -18,7 +16,7 @@ public class PacmanController implements GameController {
 	 * commande en cours
 	 */
 	private Cmd commandeEnCours;
-	
+
 	/**
 	 * construction du controleur par defaut le controleur n'a pas de commande
 	 */
@@ -27,8 +25,7 @@ public class PacmanController implements GameController {
 	}
 
 	/**
-	 * quand on demande les commandes, le controleur retourne la commande en
-	 * cours
+	 * quand on demande les commandes, le controleur retourne la commande en cours
 	 * 
 	 * @return commande faite par le joueur
 	 */
@@ -41,11 +38,21 @@ public class PacmanController implements GameController {
 	 * met a jour les commandes en fonctions des touches appuyees
 	 */
 	public void keyPressed(KeyEvent e) {
-
+//		KeyEvent.VK_DOWN
 		switch (e.getKeyChar()) {
 		// si on appuie sur 'q',commande joueur est gauche
-		case 'l':
-		case 'L':
+		case 'Z':
+			this.commandeEnCours = Cmd.UP;
+			break;
+		case 'S':
+			this.commandeEnCours = Cmd.DOWN;
+			break;
+
+		case 'D':
+			this.commandeEnCours = Cmd.RIGHT;
+			break;
+
+		case 'Q':
 			this.commandeEnCours = Cmd.LEFT;
 			break;
 		}

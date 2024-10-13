@@ -1,7 +1,6 @@
 package engine;
 
 /**
- * @author Horatiu Cirstea
  *
  */
 public enum Cmd {

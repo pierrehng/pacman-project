@@ -2,8 +2,8 @@
 
 package start;
 
-import model.PacmanPainter;
 import engine.GameEngineGraphical;
+import model.PacmanPainter;
 import model.PacmanController;
 import model.PacmanGame;
 

@@ -8,10 +8,9 @@ import engine.Cmd;
 import engine.Game;
 
 /**
- * @author Horatiu Cirstea, Vincent Thomas
  *
- *         Version avec personnage qui peut se deplacer. A completer dans les
- *         versions suivantes.
+ * Version avec personnage qui peut se deplacer. A completer dans les versions
+ * suivantes.
  * 
  */
 public class PacmanGame implements Game {
@@ -41,7 +40,7 @@ public class PacmanGame implements Game {
 	 */
 	@Override
 	public void evolve(Cmd commande) {
-		System.out.println("Execute "+commande);
+		System.out.println("Execute " + commande);
 	}
 
 	/**

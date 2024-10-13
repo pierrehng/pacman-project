@@ -43,11 +43,26 @@ public class PacmanController implements GameController {
 	public void keyPressed(KeyEvent e) {
 
 		switch (e.getKeyChar()) {
-		// si on appuie sur 'q',commande joueur est gauche
-		case 'l':
-		case 'L':
-			this.commandeEnCours = Cmd.LEFT;
-			break;
+	    // Si on appuie sur 'q' ou 'Q', la commande joueur est gauche
+	    case 'q':
+	    case 'Q':
+	        this.commandeEnCours = Cmd.LEFT;
+	        break;
+	    // Si on appuie sur 'd' ou 'D', la commande joueur est droite
+	    case 'd':
+	    case 'D':
+	        this.commandeEnCours = Cmd.RIGHT;
+	        break;
+	    // Si on appuie sur 'z' ou 'Z', la commande joueur est haut
+	    case 'z':
+	    case 'Z':
+	        this.commandeEnCours = Cmd.UP;
+	        break;
+	    // Si on appuie sur 's' ou 'S', la commande joueur est bas
+	    case 's':
+	    case 'S':
+	        this.commandeEnCours = Cmd.DOWN;
+	        break;
 		}
 
 	}

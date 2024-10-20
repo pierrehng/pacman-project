@@ -29,17 +29,18 @@ public class Pacman {
     public void move(Cmd commande, Labyrinth labyrinth) {
     	
     	/* ### Affichage ### */
+    	System.out.print("Coord * ");
+    	System.out.print(this.getCell()[0]);
+    	System.out.print("/");
     	System.out.print(labyrinth.getHeight());
     	System.out.print(" ");
-    	System.out.print(labyrinth.getWidth());
-    	System.out.print(" ");
-    	System.out.print(this.getX());
-    	System.out.print(" ");
-        System.out.print(this.getY());
+    	System.out.print(this.getCell()[1]);
+        System.out.print("/");
+        System.out.print(labyrinth.getWidth());
         System.out.print(" ");
-        System.out.print(this.getCell()[0]);
+        System.out.print(this.getX());
         System.out.print(" ");
-        System.out.println(this.getCell()[1]);
+        System.out.println(this.getY());
         /* ################# */
         
         switch (commande) {
@@ -49,7 +50,7 @@ public class Pacman {
                 	x = (labyrinth.getWidth()) * 20; // Le joueur est a la limite gauche -> TP a droite
                 }
             	x -= 20;
-                if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) > 0) {
+                if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) > 5) {
                     x += 20;
                 }
                 break;
@@ -59,7 +60,7 @@ public class Pacman {
                 	x = -20;
                  }
             	x += 20;
-            	if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) > 0) {
+            	if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) > 5) {
                     x -= 20;
                 }
                 break;
@@ -69,7 +70,7 @@ public class Pacman {
                 	y = (labyrinth.getHeight()) * 20; // Le joueur est a la limite haute -> TP en bas
                 }
             	y -= 20;
-            	if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) > 0) {
+            	if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) > 5) {
                     y += 20;
                 }
                 break;
@@ -79,7 +80,7 @@ public class Pacman {
                 	y = -20; // Le joueur est a la limite basse -> TP en haut
                  }
             	 y += 20;
-            	 if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) > 0) {
+            	 if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) > 5) {
                     y -= 20;
 
                 }

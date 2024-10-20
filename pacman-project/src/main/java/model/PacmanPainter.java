@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
@@ -53,7 +54,7 @@ public class PacmanPainter implements GamePainter {
 		
 		for (int l=0; l<labyrinth.getHeight(); l++) {
             for (int c=0; c<labyrinth.getWidth(); c++) {
-                if (labyrinth.getCellType(l, c) >= 1) { // mur
+                if (labyrinth.getCellType(l, c) > 5) { // mur
                 	
                 	if ((c+l)%2 == 0) {
 	                    crayon.setColor(darkb1);
@@ -65,7 +66,7 @@ public class PacmanPainter implements GamePainter {
                 	}
                 }
                 
-                if (labyrinth.getCellType(l, c) == 2) { // mur + petite decoration simple
+                if (labyrinth.getCellType(l, c) == 8) { // mur + petite decoration simple
                 	
                 	// Premier carre
                 	int decoSize = WIDTH/3;
@@ -88,6 +89,10 @@ public class PacmanPainter implements GamePainter {
 		
 		crayon.setColor(Color.orange);
 		crayon.fillOval(pacman.getX(),pacman.getY(),18,18);
+		
+		crayon.setColor(Color.orange);
+        crayon.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        crayon.drawString(labyrinth.getName(), 0, 15);
 	}
 	
 

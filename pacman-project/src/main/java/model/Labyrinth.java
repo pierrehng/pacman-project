@@ -32,7 +32,7 @@ public class Labyrinth {
         	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 0, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
         };
     }
-
+    
     public int getWidth() { // Renvoie la largeur du labyrinthe
         return map[0].length;
     }

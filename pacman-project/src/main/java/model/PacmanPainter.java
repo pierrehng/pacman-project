@@ -22,10 +22,11 @@ public class PacmanPainter implements GamePainter {
 	protected static final int HEIGHT = 20;
 	
 	/**
-	 * Creation du labyrinthe
+	 * Creation des entités
 	 */
 	
 	private Labyrinth labyrinth;
+	private Pacman pacman;
 
 	/**
 	 * appelle constructeur parent
@@ -33,8 +34,9 @@ public class PacmanPainter implements GamePainter {
 	 * @param game
 	 *            le jeutest a afficher
 	 */
-	public PacmanPainter(Labyrinth labyrinth) { // Il faudra certainement ajouter le joueur et les monstres ici
+	public PacmanPainter(Labyrinth labyrinth, Pacman pacman) {
         this.labyrinth = labyrinth;
+        this.pacman = pacman;
     }
 	
 	
@@ -44,10 +46,7 @@ public class PacmanPainter implements GamePainter {
 	@Override
 	public void draw(BufferedImage im) {
 		
-		// Certainement a retirer et remplacer par l'affichage des coordonnees du joueur
 		Graphics2D crayon = (Graphics2D) im.getGraphics();
-		crayon.setColor(Color.orange);
-		crayon.fillOval(360,180,18,18);
 		
 		Color darkb1 = new Color(0, 23, 50);
 		Color darkb2 = new Color(0, 23, 80);
@@ -86,7 +85,11 @@ public class PacmanPainter implements GamePainter {
                 }
             }
         }
+		
+		crayon.setColor(Color.orange);
+		crayon.fillOval(pacman.getX(),pacman.getY(),18,18);
 	}
+	
 
 	@Override
 	public int getWidth() {

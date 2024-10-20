@@ -1,0 +1,46 @@
+*** TUTO ECLIPSE/GITLAB ***
+https://stackoverflow.com/questions/24304759/how-to-add-gitlab-repository-in-eclipse/24305176#24305176
+***
+
+Objectif du sprint :
+Mise en place de l'espace Gitlab, choix du jeu et gestion des entités (carte/joueur/ennemis)
+
+Organisation des tâches pour le premier sprint :
+
+I. Mise en place de l'espace de Gitlab
+• Relier Eclipse à Gitlab si possible
+• Sinon réussir à commit depuis un terminal
+
+II. Choix du jeu
+• A priori, on se base sur le jeu Pacman pour lequel on nous a donné des fichiers.
+• Réfléchir à ce qu'on peut faire pour personnaliser le jeu. (Pouvoirs, téléportation, difficulté, vitesse variable ?)
+
+III. Implémenter des fonctionnalités
+
+Aspects classés par ordre de priorité :
+
+1 • Génération du labyrinthe
+    - Gestion de l'affichage
+    - Génération des murs
+
+2 • Avatar du joueur
+    - Création de l'avatar et de son icône
+    - Déplacements choisis par le joueur
+
+3 • Ennemis
+    - Icônes des ennemis
+    - Pour le moment essayer d'implémenter un mouvement aléatoire
+
+Organisation des tâches :
+Constitution de deux équipes de 2 : Robin et Adrien / Pierre et Léo.
+Chaque équipe travaillera sur un aspect important du projet. Des réunions auront lieu occasionnellement, en fonction du besoin, et particulièrement en cas de problème.
+
+Répartition du travail :
+
+La mise en place de Gitlab et le choix du jeu ont été étudiés par toute l'équipe.
+
+Concernant le code du projet :
+
+- Robin et Adrien s'occupent du plateau de jeu
+- Pierre et Léo s'occupent de l'avatar et de ses mouvements.
+- Nous mettrons nos résultats en commun pour commencer à étudier la physique du jeu. Si nous avons suffisament de temps, nous     pourrons alors nous occuper de la création des ennemis.

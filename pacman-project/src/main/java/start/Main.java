@@ -18,7 +18,7 @@ public class Main {
 		// creation du jeu particulier et de son afficheur
 		PacmanGame game = new PacmanGame("helpFilePacman.txt");
 		Labyrinth labyrinth = new Labyrinth();
-		PacmanPainter painter = new PacmanPainter(game, game.getLabyrinth(), game.getPacman());
+		PacmanPainter painter = new PacmanPainter(game.getLabyrinth(), game.getPacman());
 		PacmanController controller = new PacmanController();
 		
 		// classe qui lance le moteur de jeu generique

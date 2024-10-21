@@ -92,7 +92,7 @@ public class Pacman {
         }
         
         if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) == 1) {
-           game.addScore(50);
+           game.addScore(100);
            labyrinth.setCellType(this.getCell()[0], this.getCell()[1], 0);
         }
    

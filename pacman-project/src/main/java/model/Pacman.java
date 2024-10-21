@@ -26,7 +26,7 @@ public class Pacman {
     	return cell;
     }
 
-    public void move(Cmd commande, Labyrinth labyrinth) {
+    public void move(PacmanGame game, Cmd commande, Labyrinth labyrinth) {
     	
     	/* ### Affichage ### */
     	System.out.print("Coord * ");
@@ -41,6 +41,8 @@ public class Pacman {
         System.out.print(this.getX());
         System.out.print(" ");
         System.out.println(this.getY());
+        System.out.print("Score * ");
+        System.out.println(game.getScore());
         /* ################# */
         
         switch (commande) {
@@ -87,6 +89,11 @@ public class Pacman {
                 break;
             default: // IDLE
                 break;
+        }
+        
+        if (labyrinth.getCellType(this.getCell()[0], this.getCell()[1]) == 1) {
+           game.addScore(100);
+           labyrinth.setCellType(this.getCell()[0], this.getCell()[1], 0);
         }
    
     }

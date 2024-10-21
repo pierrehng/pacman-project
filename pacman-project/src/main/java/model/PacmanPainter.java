@@ -67,7 +67,6 @@ public class PacmanPainter implements GamePainter {
                 }
                 
                 if (labyrinth.getCellType(l, c) == 8) { // mur + petite decoration simple
-                	
                 	// Premier carre
                 	int decoSize = WIDTH/3;
                 	int decox = c*WIDTH + WIDTH/3;
@@ -83,6 +82,13 @@ public class PacmanPainter implements GamePainter {
 	                
 	                crayon.setColor(darkb2);
 	                crayon.fillRect(decox,decoy,decoSize,decoSize);
+                }
+                
+                if (labyrinth.getCellType(l, c) == 1) { // Gommes
+                	crayon.setColor(Color.orange);
+	                crayon.fillOval(c*WIDTH + 5,l*HEIGHT + 5,10,10);
+	                crayon.setColor(Color.yellow);
+	                crayon.fillOval(c*WIDTH + 7,l*HEIGHT + 7,6,6);
                 }
             }
         }

@@ -28,6 +28,7 @@ public class PacmanPainter implements GamePainter {
 	
 	private Labyrinth labyrinth;
 	private Pacman pacman;
+	private PacmanGame game;
 
 	/**
 	 * appelle constructeur parent
@@ -35,9 +36,10 @@ public class PacmanPainter implements GamePainter {
 	 * @param game
 	 *            le jeutest a afficher
 	 */
-	public PacmanPainter(Labyrinth labyrinth, Pacman pacman) {
+	public PacmanPainter(PacmanGame game, Labyrinth labyrinth, Pacman pacman) {
         this.labyrinth = labyrinth;
         this.pacman = pacman;
+        this.game = game;
     }
 	
 	
@@ -66,7 +68,7 @@ public class PacmanPainter implements GamePainter {
                 	}
                 }
                 
-                if (labyrinth.getCellType(l, c) == 8) { // mur + petite decoration simple
+                if (labyrinth.getCellType(l, c) == 8) { // Mur + petite decoration simple
                 	// Premier carre
                 	int decoSize = WIDTH/3;
                 	int decox = c*WIDTH + WIDTH/3;
@@ -99,6 +101,8 @@ public class PacmanPainter implements GamePainter {
 		crayon.setColor(Color.orange);
         crayon.setFont(new Font("SansSerif", Font.PLAIN, 14));
         crayon.drawString(labyrinth.getName(), 0, 15);
+        crayon.setFont(new Font("Monospaced", Font.BOLD, 20));
+        crayon.drawString(String.valueOf(game.getScore()), 5, labyrinth.getHeight()*HEIGHT);
 	}
 	
 

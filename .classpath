@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<classpath>
-	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
-	<classpathentry kind="src" path="pacman-project/src/main/java"/>
-	<classpathentry kind="lib" path="pacman-project/target/pacman-project-0.0.1-SNAPSHOT.jar"/>
-	<classpathentry kind="output" path="pacman-project/src/main/bin"/>
-</classpath>

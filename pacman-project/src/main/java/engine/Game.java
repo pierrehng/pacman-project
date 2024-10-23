@@ -9,7 +9,7 @@ package engine;
 public interface Game {
 
 	/**
-	 * methode qui contient l'evolution du jeu en fonction de la commande
+	 * Methode qui contient l'evolution du jeu en fonction de la commande
 	 * 
 	 * @param userCmd commande utilisateur
 	 */

@@ -18,7 +18,7 @@ public class DrawingPanel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * la clase chargee de Dessiner
+	 * la classe chargee de Dessiner
 	 */
 	private GamePainter painter;
 

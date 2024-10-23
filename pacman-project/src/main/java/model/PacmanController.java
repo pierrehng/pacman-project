@@ -7,25 +7,25 @@ import engine.GameController;
 
 /**
  * 
- * controleur de type KeyListener
+ * Controleur de type KeyListener
  * 
  */
 public class PacmanController implements GameController {
 
 	/**
-	 * commande en cours
+	 * Commande en cours
 	 */
 	private Cmd commandeEnCours;
 
 	/**
-	 * construction du controleur par defaut le controleur n'a pas de commande
+	 * Construction du controleur par defaut le controleur n'a pas de commande
 	 */
 	public PacmanController() {
 		this.commandeEnCours = Cmd.IDLE;
 	}
 
 	/**
-	 * quand on demande les commandes, le controleur retourne la commande en cours
+	 * Quand on demande les commandes, le controleur retourne la commande en cours
 	 * 
 	 * @return commande faite par le joueur
 	 */
@@ -35,12 +35,12 @@ public class PacmanController implements GameController {
 
 	@Override
 	/**
-	 * met a jour les commandes en fonctions des touches appuyees
+	 * Met a jour les commandes en fonction des touches appuyees
 	 */
 	public void keyPressed(KeyEvent e) {
 //		KeyEvent.VK_DOWN
 		switch (e.getKeyChar()) {
-		// si on appuie ssur 'q',commande joueur est gauche
+		// si on appuie sur 'q' ou 'Q', la commande joueur est gauche
 		case 'q':
 		case 'Q':
 			this.commandeEnCours = Cmd.LEFT;
@@ -66,7 +66,7 @@ public class PacmanController implements GameController {
 
 	@Override
 	/**
-	 * met a jour les commandes quand le joueur relache une touche
+	 * Met a jour les commandes quand le joueur relache une touche
 	 */
 	public void keyReleased(KeyEvent e) {
 		this.commandeEnCours = Cmd.IDLE;
@@ -74,7 +74,7 @@ public class PacmanController implements GameController {
 
 	@Override
 	/**
-	 * ne fait rien
+	 * Ne fait rien
 	 */
 	public void keyTyped(KeyEvent e) {
 

@@ -21,7 +21,7 @@ public class PacmanGame implements Game {
     private int score;
 	
 	/**
-	 * constructeur avec fichier source pour le help
+	 * Constructeur avec fichier source pour le help
 	 * 
 	 */
 	public PacmanGame(String source) {
@@ -46,7 +46,7 @@ public class PacmanGame implements Game {
 	}
 
 	/**
-	 * faire evoluer le jeu suite a une commande
+	 * Fait evoluer le jeu suite a une commande
 	 * 
 	 * @param commande
 	 */

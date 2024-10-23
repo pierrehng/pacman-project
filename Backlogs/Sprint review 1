@@ -1,0 +1,27 @@
+Sprint review 1 :
+
+Nous avons globalement réussi à coder nos deux fonctionnalités prioritaires, à savoir l'affichage du labyrinthe et la prise en compte des actions du joueur. Nous avons aussi pu ajouter quelques fonctionnalités basiques liées à ces deux éléments.
+
+I. Génération et affichage du labyrinthe
+
+Points traités :
+- Gestion de l'affichage
+- Génération des murs
+
+Détail :
+- Sélection aléatoire d'une carte parmi une liste prédéfinie en début de partie (pour l'instant 4 cartes disponibles)
+- Affichage des murs en quadrillage bleu/bleu foncé avec des décorations
+- Pac-gommes ramassables par le joueur, disparaissent après récupération
+
+II. Avatar du joueur
+
+Points traités :
+- Création de l'avatar et de son icône
+- Déplacements choisis par le joueur
+
+Détail :
+- Personnage représenté par un cercle orange qui se déplace case par case à travers le labyrinthe
+- Collisions avec les murs gérées : mouvement annulé s'il conduit à un mur
+- Affichage d'un score qui augmente de 50 à chaque gomme ramassée
+- Téléportation : lorsque le joueur tente de quitter l'écran de jeu, il réaparraît de l'autre côté
+

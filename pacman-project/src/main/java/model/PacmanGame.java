@@ -14,12 +14,24 @@ import engine.Game;
  * 
  */
 public class PacmanGame implements Game {
-
+	
+	private Pacman pacman;
+    private Labyrinth labyrinth;
+    private PacmanController controller;
+    private int score;
+	
 	/**
 	 * constructeur avec fichier source pour le help
 	 * 
 	 */
 	public PacmanGame(String source) {
+		
+		this.labyrinth = new Labyrinth();
+        this.pacman = new Pacman(20, 20);
+        this.controller = new PacmanController();
+        this.score = score;
+		
+		
 		BufferedReader helpReader;
 		try {
 			helpReader = new BufferedReader(new FileReader(source));
@@ -41,6 +53,29 @@ public class PacmanGame implements Game {
 	@Override
 	public void evolve(Cmd commande) {
 		System.out.println("Execute " + commande);
+		System.out.println("Execute "+commande);
+		pacman.move(this, commande, labyrinth);
+		
+	}
+	
+	public Pacman getPacman() {
+        return pacman; 
+    }
+	
+	public Labyrinth getLabyrinth() {
+        return labyrinth; 
+    }
+	
+	public int getScore() {
+		return score;
+	}
+	
+	public void setScore(int newScore) {
+		score = newScore;
+	}
+	
+	public void addScore(int scoreBonus) {
+		score += scoreBonus;
 	}
 
 	/**

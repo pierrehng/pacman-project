@@ -17,3 +17,7 @@ buildNumber.properties
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 .settings/org.eclipse.core.resources.prefs
+
+ bin/
+ pacman-project/bin/
+ 

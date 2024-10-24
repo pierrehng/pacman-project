@@ -1,5 +1,30 @@
 Backlog sprint 2
 
+Objectif du sprint :
+Ajout des fantômes qui poursuivent l'avatar du joueur, interface en début et fin de partie, pouvoirs ramassables
 
+Organisation des tâches pour le deuxième sprint :
 
+I. Fantômes 
+Les fantômes poursuivent l'avatar du joueur et peuvent le tuer au contact.
 
+• Apparition en début de partie
+• Déplacement : aléatoire au début puis établir un algorithme de poursuite
+• Détection et collision avec les murs
+• Evénement en cas de contact avec l'avatar
+
+II. Démarrage et fin du jeu
+• Menu au démarrage
+• Objectif de score qui déclenche un écran de victoire
+
+III. Eléments de jeu
+• Mur temporaire qui retient les fantômes en début de partie
+• Pouvoir pour attaquer les fantômes
+• Pouvoir pour ralentir les fantômes
+• Bouclier qui annule la prochaine attaque
+
+Répartition du travail :
+
+- Toute l'équipe devra travailler sur les fantômes car c'est l'élément le plus complexe du sprint.
+- Pierre et Léo s'occupent des éléments de jeu,
+- Robin et Adrien s'occupent du démarrage et de la fin du jeu.

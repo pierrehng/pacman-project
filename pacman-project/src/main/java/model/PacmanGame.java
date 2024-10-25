@@ -84,7 +84,7 @@ public class PacmanGame implements Game {
 	@Override
 	public boolean isFinished() {
 		// le jeu n'est jamais fini
-		return false;
+		return (this.score >= labyrinth.getGoal());
 	}
 
 }

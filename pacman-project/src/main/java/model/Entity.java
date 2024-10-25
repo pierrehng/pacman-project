@@ -43,8 +43,6 @@ public class Entity {
 	 */
 	public int[] getCell() {
 		int[] cell = new int[2];
-//		cell[0] = this.y / 20; // Numero de ligne donc position verticale
-//		cell[1] = this.x / 20; // Numero de colonne donc position horizontale
 		cell[0] = this.x / 20; // Numero de colonne donc position horizontale
 		cell[1] = this.y / 20; // Numero de ligne donc position verticale
 		return cell;

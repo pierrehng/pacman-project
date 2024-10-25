@@ -18,6 +18,7 @@ public class PacmanGame implements Game {
 	private Pacman pacman;
     private Labyrinth labyrinth;
     private PacmanController controller;
+    private PacmanPainter painter;
     private int score;
 	
 	/**
@@ -26,9 +27,10 @@ public class PacmanGame implements Game {
 	 */
 	public PacmanGame(String source) {
 		
-		this.labyrinth = new Labyrinth();
+		this.labyrinth = new Labyrinth("Menu");
         this.pacman = new Pacman(20, 20);
         this.controller = new PacmanController();
+        this.painter = new PacmanPainter(this, this.labyrinth, this.pacman);
         this.score = score;
 		
 		
@@ -55,7 +57,16 @@ public class PacmanGame implements Game {
 		System.out.println("Execute " + commande);
 		System.out.println("Execute "+commande);
 		pacman.move(this, commande, labyrinth);
+	}
+	
+	public void startMap() {
+		// Nouvelle carte pour la nouvelle partie
+		this.labyrinth = new Labyrinth();
+		painter.setLabyrinth(this.labyrinth);
 		
+		// Pacman revient en (1,1)
+		pacman.setX(20);
+		pacman.setY(20);
 	}
 	
 	public Pacman getPacman() {
@@ -76,6 +87,10 @@ public class PacmanGame implements Game {
 	
 	public void addScore(int scoreBonus) {
 		score += scoreBonus;
+	}
+	
+	public PacmanPainter getPainter() {
+		return this.painter;
 	}
 
 	/**

@@ -4,6 +4,7 @@ package start;
 
 
 import model.Labyrinth;
+import model.Pacman;
 import model.PacmanPainter;
 import engine.GameEngineGraphical;
 import model.PacmanPainter;
@@ -18,14 +19,14 @@ public class Main {
 	public static void main(String[] args) throws InterruptedException {
 
 		// creation du jeu particulier et de son afficheur
+		Pacman pacman = new Pacman(20, 20);
+		Labyrinth labyrinth = new Labyrinth("Menu");
 		PacmanGame game = new PacmanGame("helpFilePacman.txt");
-		Labyrinth labyrinth = new Labyrinth();
 		
-		PacmanPainter painter = new PacmanPainter(game, game.getLabyrinth(), game.getPacman());
 		PacmanController controller = new PacmanController();
 		
 		// classe qui lance le moteur de jeu generique
-		GameEngineGraphical engine = new GameEngineGraphical(game, painter, controller);
+		GameEngineGraphical engine = new GameEngineGraphical(game, game.getPainter(), controller);
 		engine.run();
 	}
 

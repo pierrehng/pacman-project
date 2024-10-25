@@ -51,9 +51,9 @@ public class PacmanPainter implements GamePainter {
 		Color darkb1 = new Color(0, 23, 50);
 		Color darkb2 = new Color(0, 23, 80);
 
-		for (int l = 0; l < labyrinth.getHeight(); l++) {
-			for (int c = 0; c < labyrinth.getWidth(); c++) {
-				if (labyrinth.getCellType(l, c) > 5) { // mur
+		for (int l = 0; l < this.labyrinth.getHeight(); l++) {
+			for (int c = 0; c < this.labyrinth.getWidth(); c++) {
+				if (this.labyrinth.getCellType(l, c) > 5) { // mur
 
 					if ((c + l) % 2 == 0) {
 						crayon.setColor(darkb1);
@@ -66,7 +66,7 @@ public class PacmanPainter implements GamePainter {
 					}
 				}
 
-				if (labyrinth.getCellType(l, c) == 8) { // Mur + petite decoration simple
+				if (this.labyrinth.getCellType(l, c) == 8) { // Mur + petite decoration simple
 					// Premier carre
 					int decoSize = WIDTH / 3;
 					int decox = c * WIDTH + WIDTH / 3;
@@ -84,7 +84,7 @@ public class PacmanPainter implements GamePainter {
 					crayon.fillRect(decox, decoy, decoSize, decoSize);
 				}
 
-				if (labyrinth.getCellType(l, c) == 1) { // Gommes
+				if (this.labyrinth.getCellType(l, c) == 1) { // Gommes
 					crayon.setColor(Color.orange);
 					crayon.fillOval(c * WIDTH + 5, l * HEIGHT + 5, 10, 10);
 					crayon.setColor(Color.yellow);
@@ -98,9 +98,25 @@ public class PacmanPainter implements GamePainter {
 
 		crayon.setColor(Color.orange);
 		crayon.setFont(new Font("SansSerif", Font.PLAIN, 14));
-		crayon.drawString(labyrinth.getName(), 0, 15);
+		crayon.drawString(this.labyrinth.getName(), 0, 15);
 		crayon.setFont(new Font("Monospaced", Font.BOLD, 20));
 		crayon.drawString(String.valueOf(game.getScore()), 5, labyrinth.getHeight() * HEIGHT);
+		
+		// ##### Affichage du menu #####
+		if (labyrinth.getName() == "Menu") {
+			// Titre
+			crayon.setColor(Color.cyan);
+			crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+			crayon.drawString("PACMAN", 207, 87);
+			crayon.drawString("PROJECT", 201, 107);
+			
+			// Menus
+			crayon.setColor(Color.orange);
+			crayon.setFont(new Font("Monospaced", Font.PLAIN, 24));
+			crayon.drawString("Nouvelle partie", 140, 200);
+			crayon.drawString("A venir...", 200, 300);
+			crayon.drawString("Quitter", 140, 400);
+		}
 	}
 
 	@Override
@@ -111,6 +127,10 @@ public class PacmanPainter implements GamePainter {
 	@Override
 	public int getHeight() {
 		return HEIGHT;
+	}
+	
+	public void setLabyrinth(Labyrinth newLabyrinth) {
+		this.labyrinth = newLabyrinth;
 	}
 
 }

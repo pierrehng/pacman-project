@@ -83,7 +83,6 @@ public class Pacman extends Entity {
 			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
 //				y -= 20;
 				this.setY(getY() - 20);
-
 			}
 			break;
 		default: // IDLE
@@ -94,6 +93,23 @@ public class Pacman extends Entity {
 			game.addScore(50);
 			labyrinth.setCellType(this.getCell()[1], this.getCell()[0], 0);
 		}
+		
+		
+		// ##### Gestion du menu #####
+		
+		if (labyrinth.getName() == "Menu") {
+			if (this.getCell()[0] == 3 && this.getCell()[1] == 9) {
+				game.startMap(); // Choix et affichage de la carte pour commencer la partie
+			}
+			else if (this.getCell()[0] == 3 && this.getCell()[1] == 19) {
+				System.exit(0);
+			}
+		}
+		
+		/*
+		game.labyrinth = new Labyrinth();
+		painter.setLabyrinth(this.labyrinth);
+		*/
 
 	}
 

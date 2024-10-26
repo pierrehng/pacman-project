@@ -20,6 +20,7 @@ public class PacmanGame implements Game {
     private PacmanController controller;
     private PacmanPainter painter;
     private int score;
+    private int scoreManche;
 	
 	/**
 	 * Constructeur avec fichier source pour le help
@@ -27,7 +28,7 @@ public class PacmanGame implements Game {
 	 */
 	public PacmanGame(String source) {
 		
-		this.labyrinth = new Labyrinth("Menu");
+		this.labyrinth = new Labyrinth(this, "Menu");
         this.pacman = new Pacman(20, 20);
         this.controller = new PacmanController();
         this.painter = new PacmanPainter(this, this.labyrinth, this.pacman);
@@ -61,12 +62,27 @@ public class PacmanGame implements Game {
 	
 	public void startMap() {
 		// Nouvelle carte pour la nouvelle partie
-		this.labyrinth = new Labyrinth();
+		this.labyrinth = new Labyrinth(this);
 		painter.setLabyrinth(this.labyrinth);
 		
 		// Pacman revient en (1,1)
 		pacman.setX(20);
 		pacman.setY(20);
+	}
+	
+	public void startMenu() {
+		// Nouvelle carte pour la nouvelle partie
+		this.labyrinth = new Labyrinth(this, "Menu");
+		painter.setLabyrinth(this.labyrinth);
+		
+		// Pacman revient en (1,1)
+		pacman.setX(20);
+		pacman.setY(20);
+	}
+	
+	public void win() {
+		painter.drawWinScreen();
+		this.startMenu();
 	}
 	
 	public Pacman getPacman() {
@@ -99,7 +115,10 @@ public class PacmanGame implements Game {
 	@Override
 	public boolean isFinished() {
 		// le jeu n'est jamais fini
-		return (this.score >= labyrinth.getGoal());
+		return false;
+		
+		// ### Pour arret si objectif atteint :
+		// return (this.score >= labyrinth.getGoal());
 	}
 
 }

@@ -9,7 +9,7 @@ public class Labyrinth {
 	private String name;
 	private int goal;
 
-	public Labyrinth() {
+	public Labyrinth(PacmanGame game) {
 		// ### Franchissable
 		// 0 : sol
 		// 1 : piece
@@ -132,7 +132,7 @@ public class Labyrinth {
 		this.map = allMaps[mapID]; // Map retenue
 		this.name = allNames[mapID];
 		
-		this.goal = 0;
+		this.goal = game.getScore();
 		for (int i=0; i<this.getHeight(); i++) {
 			for (int j=0; j<this.getWidth(); j++) {
 				if (this.getCellType(i, j) == 1) {
@@ -142,7 +142,7 @@ public class Labyrinth {
 		}
 	}
 	
-	public Labyrinth(String specialCase) {
+	public Labyrinth(PacmanGame game, String specialCase) {
 		if (specialCase == "Menu") {
 			int[][] map = 
 				{

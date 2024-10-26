@@ -28,6 +28,7 @@ public class PacmanPainter implements GamePainter {
 	private Labyrinth labyrinth;
 	private Pacman pacman;
 	private PacmanGame game;
+	private int winScreenTime; // Temps restant d'affichage de l'ecran de victoire
 
 	/**
 	 * appelle constructeur parent
@@ -38,6 +39,7 @@ public class PacmanPainter implements GamePainter {
 		this.labyrinth = labyrinth;
 		this.pacman = pacman;
 		this.game = game;
+		this.winScreenTime = 0;
 	}
 
 	/**
@@ -117,6 +119,17 @@ public class PacmanPainter implements GamePainter {
 			crayon.drawString("A venir...", 200, 300);
 			crayon.drawString("Quitter", 140, 400);
 		}
+		
+		// ##### Affichage de l'ecran de victoire
+		if (this.winScreenTime > 0) {
+			crayon.setColor(Color.black);
+			crayon.fillRect(0, 100, 500, 260);
+			
+			crayon.setColor(Color.orange);
+			crayon.setFont(new Font("Monospaced", Font.BOLD, 60));
+			crayon.drawString("Victoire !", 40, 280);
+			this.winScreenTime = this.winScreenTime - 1;
+		}
 	}
 
 	@Override
@@ -131,6 +144,10 @@ public class PacmanPainter implements GamePainter {
 	
 	public void setLabyrinth(Labyrinth newLabyrinth) {
 		this.labyrinth = newLabyrinth;
+	}
+	
+	public void drawWinScreen() {
+		this.winScreenTime = 30; // On affiche l'ecran de victoire sur 10 tours.
 	}
 
 }

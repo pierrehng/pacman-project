@@ -106,11 +106,11 @@ public class Pacman extends Entity {
 			}
 		}
 		
-		/*
-		game.labyrinth = new Labyrinth();
-		painter.setLabyrinth(this.labyrinth);
-		*/
-
+		// Detection de victoire
+		
+		if (game.getScore() >= labyrinth.getGoal()) {
+			game.win();
+		}
 	}
 
 }

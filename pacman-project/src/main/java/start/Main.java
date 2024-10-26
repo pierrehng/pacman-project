@@ -20,8 +20,9 @@ public class Main {
 
 		// creation du jeu particulier et de son afficheur
 		Pacman pacman = new Pacman(20, 20);
-		Labyrinth labyrinth = new Labyrinth("Menu");
+		
 		PacmanGame game = new PacmanGame("helpFilePacman.txt");
+		Labyrinth labyrinth = new Labyrinth(game, "Menu");
 		
 		PacmanController controller = new PacmanController();
 		

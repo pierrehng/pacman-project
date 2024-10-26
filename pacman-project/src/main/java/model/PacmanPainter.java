@@ -122,12 +122,12 @@ public class PacmanPainter implements GamePainter {
 		
 		// ##### Affichage de l'ecran de victoire
 		if (this.winScreenTime > 0) {
-			crayon.setColor(Color.black);
+			crayon.setColor(darkb2);
 			crayon.fillRect(0, 100, 500, 260);
 			
 			crayon.setColor(Color.orange);
-			crayon.setFont(new Font("Monospaced", Font.BOLD, 60));
-			crayon.drawString("Victoire !", 40, 280);
+			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
+			crayon.drawString("Victoire !", 20, 260);
 			this.winScreenTime = this.winScreenTime - 1;
 		}
 	}

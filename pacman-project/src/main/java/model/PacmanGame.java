@@ -62,7 +62,9 @@ public class PacmanGame implements Game {
 	
 	public void startMap() {
 		// Nouvelle carte pour la nouvelle partie
+		// Remplacer par this.labyrinth = new Labyrinth(this, "Debug");  pour salle de debug
 		this.labyrinth = new Labyrinth(this);
+		
 		painter.setLabyrinth(this.labyrinth);
 		
 		// Pacman revient en (1,1)

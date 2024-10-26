@@ -29,7 +29,7 @@ public class Pacman extends Entity {
 		System.out.print(" ");
 		System.out.print(this.getCell()[0] + "/" + labyrinth.getWidth() + "\n");
 		this.displayCoord();
-		System.out.println("Score * " + game.getScore());
+		System.out.println("Score = " + game.getScore());
 		/* ################# */
 
 		switch (commande) {

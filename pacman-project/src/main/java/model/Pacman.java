@@ -24,7 +24,7 @@ public class Pacman extends Entity {
 	public void move(PacmanGame game, Cmd commande, Labyrinth labyrinth) {
 
 		/* ### Affichage ### */
-		System.out.print("Coord cellule : ");
+		System.out.print("Coord Pacman : ");
 		System.out.print(this.getCell()[1] + "/" + labyrinth.getHeight());
 		System.out.print(" ");
 		System.out.print(this.getCell()[0] + "/" + labyrinth.getWidth() + "\n");

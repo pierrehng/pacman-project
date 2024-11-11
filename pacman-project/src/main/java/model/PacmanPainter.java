@@ -28,6 +28,7 @@ public class PacmanPainter implements GamePainter {
 	private Labyrinth labyrinth;
 	private Pacman pacman;
 	private PacmanGame game;
+	private Ghost[] ghosts;
 	private int winScreenTime; // Temps restant d'affichage de l'ecran de victoire
 
 	/**
@@ -35,9 +36,10 @@ public class PacmanPainter implements GamePainter {
 	 * 
 	 * @param game le jeutest a afficher
 	 */
-	public PacmanPainter(PacmanGame game, Labyrinth labyrinth, Pacman pacman) {
+	public PacmanPainter(PacmanGame game, Labyrinth labyrinth, Pacman pacman, Ghost[] ghosts) {
 		this.labyrinth = labyrinth;
 		this.pacman = pacman;
+		this.ghosts = ghosts;
 		this.game = game;
 		this.winScreenTime = 0;
 	}
@@ -94,10 +96,29 @@ public class PacmanPainter implements GamePainter {
 				}
 			}
 		}
-
+		
+		// Dessin de Pacman
 		crayon.setColor(Color.orange);
-		crayon.fillOval(pacman.getX(), pacman.getY(), 18, 18);
-
+		crayon.fillOval(pacman.getX() + 1, pacman.getY() + 1, 18, 18);
+		
+		// Dessin des fantomes
+		for (int i=0; i<4; i++) {
+			if (ghosts[i].getShow() == true) {
+				// Corps
+				crayon.setColor(Color.red);
+				crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
+				// Ecart jambes
+				crayon.setColor(Color.white);
+				crayon.fillOval(ghosts[i].getX() + 6, ghosts[i].getY() + 12, 8, 8);
+				// OEil gauche
+				crayon.setColor(Color.white);
+				crayon.fillOval(ghosts[i].getX() + 6, ghosts[i].getY() + 8, 3, 3);
+				// OEil droit
+				crayon.setColor(Color.white);
+				crayon.fillOval(ghosts[i].getX() + 11, ghosts[i].getY() + 8, 3, 3);
+			}
+		}
+		
 		crayon.setColor(Color.orange);
 		crayon.setFont(new Font("SansSerif", Font.PLAIN, 14));
 		crayon.drawString(this.labyrinth.getName(), 0, 15);

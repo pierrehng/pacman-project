@@ -4,8 +4,11 @@ import engine.Cmd;
 
 public class Ghost extends Entity {
 
-	public Ghost(int x0, int y0) {
+	private Boolean show;
+
+	public Ghost(int x0, int y0, Boolean show) {
 		super("Ghost", x0, y0);
+		this.show = show;
 	}
 	
 	@Override
@@ -92,4 +95,13 @@ public class Ghost extends Entity {
 				System.exit(0);
 			}
 		}
+	}
+	
+	public void setShow(Boolean show) {
+		this.show = show;
+	}
+
+	public boolean getShow() {
+		return this.show;
+	}
 }

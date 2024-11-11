@@ -8,22 +8,10 @@ public class Pacman extends Entity {
 		super("Pacman", x0, y0);
 	}
 
-//	/**
-//	 * Obtenir la position de Pacman dans le tableau
-//	 * 
-//	 * @return
-//	 */
-//	public int[] getCell() {
-//		int[] cell = new int[2];
-//		cell[0] = this.getY() / 20; // Numero de ligne donc position verticale
-//		cell[1] = this.getX() / 20; // Numero de colonne donc position horizontale
-//		return cell;
-//	}
-
 	@Override
 	public void move(PacmanGame game, Cmd commande, Labyrinth labyrinth) {
 
-		/* ### Affichage ### */
+		/* ### Affichage console ### */
 		System.out.print("Coord Pacman : ");
 		System.out.print(this.getCell()[1] + "/" + labyrinth.getHeight());
 		System.out.print(" ");

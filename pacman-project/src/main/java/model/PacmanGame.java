@@ -16,7 +16,9 @@ import engine.Game;
 public class PacmanGame implements Game {
 	
 	private Pacman pacman;
+	private Ghost[] ghosts;
     private Labyrinth labyrinth;
+    
     private PacmanController controller;
     private PacmanPainter painter;
     private int score;
@@ -29,9 +31,16 @@ public class PacmanGame implements Game {
 	public PacmanGame(String source) {
 		
 		this.labyrinth = new Labyrinth(this, "Menu");
+		
         this.pacman = new Pacman(20, 20);
+        this.ghosts = new Ghost[4];
+        this.ghosts[0] = new Ghost(0, 0, false);
+		this.ghosts[1] = new Ghost(0, 0, false);
+		this.ghosts[2] = new Ghost(0, 0, false);
+		this.ghosts[3] = new Ghost(0, 0, false);
+        
         this.controller = new PacmanController();
-        this.painter = new PacmanPainter(this, this.labyrinth, this.pacman);
+        this.painter = new PacmanPainter(this, this.labyrinth, this.pacman, this.ghosts);
         this.score = score;
 		
 		
@@ -56,7 +65,7 @@ public class PacmanGame implements Game {
 	@Override
 	public void evolve(Cmd commande) {
 		System.out.println("Execute " + commande);
-		System.out.println("Execute "+commande);
+		System.out.println("Execute " + commande);
 		pacman.move(this, commande, labyrinth);
 	}
 	
@@ -70,6 +79,13 @@ public class PacmanGame implements Game {
 		// Pacman revient en (1,1)
 		pacman.setX(20);
 		pacman.setY(20);
+		
+		// Apparition des fantômes à côté du générateur
+		int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
+		ghosts[0] = new Ghost(20*(coordonnees_gene[0] - 2), 20*coordonnees_gene[1], true);
+		ghosts[1] = new Ghost(20*(coordonnees_gene[0] - 1), 20*coordonnees_gene[1], true);
+		ghosts[2] = new Ghost(20*(coordonnees_gene[0] + 1), 20*coordonnees_gene[1], true);
+		ghosts[3] = new Ghost(20*(coordonnees_gene[0] + 2), 20*coordonnees_gene[1], true);
 	}
 	
 	public void startMenu() {
@@ -82,9 +98,13 @@ public class PacmanGame implements Game {
 		pacman.setY(20);
 	}
 	
+	// Victoire - score requis atteint
 	public void win() {
-		painter.drawWinScreen();
-		this.startMenu();
+		for (int i=0; i<4; i++) { // On cache les fantomes
+			ghosts[i].setShow(false);
+		}
+		painter.drawWinScreen(); // On affiche l'ecran de victoire
+		this.startMenu(); // Et on revient au menu
 	}
 	
 	public Pacman getPacman() {

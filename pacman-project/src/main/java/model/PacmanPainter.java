@@ -147,7 +147,7 @@ public class PacmanPainter implements GamePainter {
 	}
 	
 	public void drawWinScreen() {
-		this.winScreenTime = 30; // On affiche l'ecran de victoire sur 10 tours.
+		this.winScreenTime = 15; // On affiche l'ecran de victoire sur 15 tours.
 	}
 
 }

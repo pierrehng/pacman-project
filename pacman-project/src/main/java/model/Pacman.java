@@ -77,8 +77,8 @@ public class Pacman extends Entity {
 			break;
 		}
 
-		if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) == 1) {
-			game.addScore(50);
+		if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) == 1) { // Le joueur ramasse une gomme
+			game.addScore(game.getValGomme());
 			labyrinth.setCellType(this.getCell()[1], this.getCell()[0], 0);
 		}
 		

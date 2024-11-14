@@ -1,98 +1,229 @@
 package model;
 
 import engine.Cmd;
+import java.util.Random;
 
 public class Ghost extends Entity {
 
 	private Boolean show;
+	private int skill;
 
-	public Ghost(int x0, int y0, Boolean show) {
+	public Ghost(int x0, int y0, Boolean show, int skill) {
 		super("Ghost", x0, y0);
 		this.show = show;
+		this.skill = skill;
 	}
+	
+	private String commandeGhost = "IDLE";
+	
+	// Fonction auxiliaire pour le choix de la commmande du fantome
+	// Determine si un String appartient a un String[]
+	
+	private Boolean contient(String[] tab, String str) {
+		for (int i=0; i<tab.length; i++) {
+			if (tab[i] == str) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	public String choixCommandeGhost(PacmanGame game, String commandeActuelle, Labyrinth labyrinth) {
+		
+		int[] posGhost = this.getCell();
+		int gx = posGhost[0];
+		int gy = posGhost[1];
+		
+		if (gx >= 1 && gx <= 24 & gy >= 1 && gy <= 23) {
+			// On commence par determiner les directions illegales : pas dans un mur, pas de retour en arriere
+			String[] illegalDir = {"IDLE", "IDLE", "IDLE", "IDLE", "IDLE"};
+			if (commandeActuelle == "UP") {
+				illegalDir[0] = "DOWN";
+			}
+			else if (commandeActuelle == "DOWN") {
+				illegalDir[0] = "UP";
+			}
+			else if (commandeActuelle == "LEFT") {
+				illegalDir[0] = "RIGHT";
+			}
+			else if (commandeActuelle == "RIGHT") {
+				illegalDir[0] = "LEFT";
+			}
+			else {
+				illegalDir[0] = "IDLE";
+			}
+			
+			if (labyrinth.getCellType(gy,gx+1) > 5 || gx+1>=24) {
+				illegalDir[1] = "RIGHT";
+			}
+			if (labyrinth.getCellType(gy+1,gx) > 5 || gy+1>=23) {
+				illegalDir[2] = "DOWN";
+			}
+			if (labyrinth.getCellType(gy,gx-1) > 5 || gx-1<=0) {
+				illegalDir[3] = "LEFT";
+			}
+			if (labyrinth.getCellType(gy-1,gx) > 5 || gy-1<=0) {
+				illegalDir[4] = "UP";
+			}			
+			
+			// On cherche ensuite à se rapprocher de Pacman
+			
+			Pacman pacman = game.getPacman();
+			int[] posPacman = pacman.getCell();
+			int px = posPacman[0];
+			int py = posPacman[1];
+			
+			int dx = gx-px; // Distance horizontale à Pacman
+			int dy = gy-py; // Distance verticale à Pacman
+			
+			String[] prio = {"IDLE","IDLE","IDLE","IDLE","IDLE"};
+			
+			if (Math.abs(dx) >= Math.abs(dy)){
+				if (dx>=0 && dy>=0) {
+					prio = new String[] {"LEFT","UP","DOWN","RIGHT","IDLE"};
+				}
+				else if (dx>=0 && dy<=0) {
+					prio = new String[] {"LEFT","DOWN","UP","RIGHT","IDLE"};				
+				}
+				else if (dx<=0 && dy>=0) {
+					prio = new String[] {"RIGHT","UP","DOWN","LEFT","IDLE"};
+				}
+				else if (dx<=0 && dy<=0) {
+					prio = new String[] {"RIGHT","DOWN","UP","LEFT","IDLE"};	
+				}
+			}
+			
+			else if (Math.abs(dy) >= Math.abs(dx)){
+				if (dy>=0 && dx>=0) {
+					prio = new String[] {"UP","LEFT","RIGHT","DOWN","IDLE"};
+				}
+				else if (dy>=0 && dx<=0) {
+					prio = new String[] {"UP","RIGHT","LEFT","DOWN","IDLE"};				
+				}
+				else if (dy<=0 && dx>=0) {
+					prio = new String[] {"DOWN","LEFT","RIGHT","UP","IDLE"};
+				}
+				else if (dy<=0 && dx<=0) {
+					prio = new String[] {"DOWN","RIGHT","LEFT","UP","IDLE"};	
+				}
+			}
+			
+			
+			
+			// Choix final de la direction
+			
+			// Affichage /////////////////////
+			for (int i=0; i<5; i++) {
+				System.out.print(illegalDir[i]);
+				System.out.print(" ");
+			}
+			//////////////////////////////////
+			
+			int erreur = 0;
+			
+			// Erreur desactivee si les fantomes doivent sortir du spawner
+			if (game.getTime() > 35 && game.getTime() < 65) {
+				prio[0] = "UP"; // Les fantomes doivent sortir du spawner ////////////////////////////////////////////////
+			}
+			// Sinon, roll erreur
+			else {
+				Random rand = new Random();
+				erreur = rand.nextInt(25*skill/Math.max(1,Math.abs(dx)+Math.abs(dy))); // Plus Pacman est loin, moins les fantomes sont precis (cela depend aussi de leur precision)
+			}
+			
+			// Si erreur : on privilégie une direction qui éloigne de Pacman
+			if (erreur == 1) {
+				for (int i=4; i>=0; i--) {
+					if (contient(illegalDir, prio[i]) == false) {
+						return prio[i];
+					}
+				}
+			}
+			
+			// Sinon : on privilégie une direction qui rapproche de Pacman
+			else {
+				for (int i=0; i<5; i++) {
+					if (contient(illegalDir, prio[i]) == false) {
+						return prio[i];
+					}
+				}
+			}
+			return "IDLE"; // ne devrait pas se produire
+		}
+		else {
+			return "IDLE"; // A COMPLETER - CAS OU LE GHOST EST A L'EXTREMITE DE LA MAP
+		}
+	}
+
 	
 	@Override
 	public void move(PacmanGame game, Cmd commande, Labyrinth labyrinth) {
 		
-		/* ### Affichage ### */
-		System.out.print("Coord Ghost : ");
-		System.out.print(this.getCell()[1] + "/" + labyrinth.getHeight());
-		System.out.print(" ");
-		System.out.print(this.getCell()[0] + "/" + labyrinth.getWidth() + "\n");
-		this.displayCoord();
-		/* ################# */
-
-		switch (commande) {
-
-		case LEFT:
-			if (this.getCell()[0] == 0) { // A GARDER
-//				x = (labyrinth.getWidth()) * 20; // Le joueur est a la limite gauche -> TP a droite
-				this.setX(labyrinth.getWidth() * 20); // Le joueur est a la limite gauche -> TP a droite
-			}
-//			x -= 20;
-			this.setX(this.getX() - 20);
-			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
-//				x += 20;
-				this.setX(this.getX() + 20);
-			}
-			break;
-
-		case RIGHT:
-			if (this.getCell()[0] == labyrinth.getWidth() - 1) { // Le joueur est a la limite droite -> TP a gauche
-//				x = -20;
-				this.setX(-20);
-			}
-//			x += 20;
-			this.setX(this.getX() + 20);
-			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
-//				x -= 20;
+		if (game.getTime() % 2 == 0) { // Division de la vitesse par 2, sinon c'est VRAIMENT dur
+			/* ### Affichage ### */
+			// System.out.print("Coord Ghost : ");
+			// System.out.print(this.getCell()[1] + "/" + labyrinth.getHeight());
+			// System.out.print(" ");
+			// System.out.print(this.getCell()[0] + "/" + labyrinth.getWidth() + "\n");
+			// this.displayCoord();
+			/* ################# */
+			
+			commandeGhost = choixCommandeGhost(game, commandeGhost, labyrinth);
+			switch (commandeGhost) {
+	
+			case "LEFT":
+				if (this.getCell()[0] == 0) { // A GARDER
+	//				x = (labyrinth.getWidth()) * 20; // Le ghost est a la limite gauche -> TP a droite
+					this.setX(labyrinth.getWidth() * 20); // Le ghost est a la limite gauche -> TP a droite
+				}
+	//			x -= 20;
 				this.setX(this.getX() - 20);
-			}
-			break;
-
-		case UP:
-			if (this.getCell()[1] == 0) {
-//				y = (labyrinth.getHeight()) * 20; // Le joueur est a la limite haute -> TP en bas
-				this.setY(labyrinth.getHeight() * 20); // Le joueur est a la limite haute -> TP en bas
-			}
-//			y -= 20;
-			this.setY(getY() - 20);
-			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
-//				y += 20;
-				this.setY(getY() + 20);
-			}
-			break;
-
-		case DOWN:
-			if (this.getCell()[1] == labyrinth.getHeight() - 1) {
-//				y = -20; // Le joueur est a la limite basse -> TP en haut
-				this.setY(-20); // Le joueur est a la limite basse -> TP en haut
-			}
-//			y += 20;
-			this.setY(getY() + 20);
-			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
-//				y -= 20;
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
+	//				x += 20;
+					this.setX(this.getX() + 20);
+				}
+				break;
+	
+			case "RIGHT":
+				if (this.getCell()[0] == labyrinth.getWidth() - 1) { // Le ghost est a la limite droite -> TP a gauche
+	//				x = -20;
+					this.setX(-20);
+				}
+	//			x += 20;
+				this.setX(this.getX() + 20);
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
+	//				x -= 20;
+					this.setX(this.getX() - 20);
+				}
+				break;
+	
+			case "UP":
+				if (this.getCell()[1] == 0) {
+	//				y = (labyrinth.getHeight()) * 20; // Le ghost est a la limite haute -> TP en bas
+					this.setY(labyrinth.getHeight() * 20); // Le ghost est a la limite haute -> TP en bas
+				}
+	//			y -= 20;
 				this.setY(getY() - 20);
-			}
-			break;
-		default: // IDLE
-			break;
-		}
-
-		if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) == 1) {
-			game.addScore(50);
-			labyrinth.setCellType(this.getCell()[1], this.getCell()[0], 0);
-		}
-		
-		
-		// ##### Gestion du menu #####
-		
-		if (labyrinth.getName() == "Menu") {
-			if (this.getCell()[0] == 3 && this.getCell()[1] == 9) {
-				game.startMap(); // Choix et affichage de la carte pour commencer la partie
-			}
-			else if (this.getCell()[0] == 3 && this.getCell()[1] == 19) {
-				System.exit(0);
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
+	//				y += 20;
+					this.setY(getY() + 20);
+				}
+				break;
+	
+			case "DOWN":
+				if (this.getCell()[1] == labyrinth.getHeight() - 1) {
+	//				y = -20; // Le ghost est a la limite basse -> TP en haut
+					this.setY(-20); // Le ghost est a la limite basse -> TP en haut
+				}
+	//			y += 20;
+				this.setY(getY() + 20);
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
+	//				y -= 20;
+					this.setY(getY() - 20);
+				}
+				break;
+			default: // IDLE
+				break;
 			}
 		}
 	}

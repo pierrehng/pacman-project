@@ -105,9 +105,23 @@ public class PacmanPainter implements GamePainter {
 		for (int i=0; i<4; i++) {
 			if (ghosts[i].getShow() == true) {
 				// Corps
-				crayon.setColor(Color.red);
-				crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
-				// Ecart jambes
+				if (i==0) {
+					crayon.setColor(Color.red);
+					crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
+				}
+				if (i==1) {
+					crayon.setColor(Color.magenta);
+					crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
+				}
+				if (i==2) {
+					crayon.setColor(Color.blue);
+					crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
+				}
+				if (i==3) {
+					crayon.setColor(Color.green);
+					crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
+				}
+				// Ecart pattes
 				crayon.setColor(Color.white);
 				crayon.fillOval(ghosts[i].getX() + 6, ghosts[i].getY() + 12, 8, 8);
 				// OEil gauche
@@ -144,11 +158,15 @@ public class PacmanPainter implements GamePainter {
 		// ##### Affichage de l'ecran de victoire
 		if (this.winScreenTime > 0) {
 			crayon.setColor(darkb2);
-			crayon.fillRect(0, 100, 500, 260);
+			crayon.fillRect(0, 0, 500, 500);
 			
 			crayon.setColor(Color.orange);
 			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
-			crayon.drawString("Victoire !", 20, 260);
+			crayon.drawString("Victoire !", 20, 180);
+			crayon.setFont(new Font("Monospaced", Font.PLAIN, 20));
+			crayon.drawString("Nouveau niveau dans", 130, 300);
+			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
+			crayon.drawString(String.valueOf(this.winScreenTime / 9 + 1), 215, 375);
 			this.winScreenTime = this.winScreenTime - 1;
 		}
 	}
@@ -168,7 +186,7 @@ public class PacmanPainter implements GamePainter {
 	}
 	
 	public void drawWinScreen() {
-		this.winScreenTime = 15; // On affiche l'ecran de victoire sur 15 tours.
+		this.winScreenTime = 25; // On affiche l'ecran de victoire sur 15 tours.
 	}
 
 }

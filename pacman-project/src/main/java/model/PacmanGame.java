@@ -22,7 +22,10 @@ public class PacmanGame implements Game {
     private PacmanController controller;
     private PacmanPainter painter;
     private int score;
-    private int scoreManche;
+    private int valGomme;
+    private int time;
+    private int pauseTime;
+    private Boolean inLevel;
 	
 	/**
 	 * Constructeur avec fichier source pour le help
@@ -34,15 +37,19 @@ public class PacmanGame implements Game {
 		
         this.pacman = new Pacman(20, 20);
         this.ghosts = new Ghost[4];
-        this.ghosts[0] = new Ghost(0, 0, false);
-		this.ghosts[1] = new Ghost(0, 0, false);
-		this.ghosts[2] = new Ghost(0, 0, false);
-		this.ghosts[3] = new Ghost(0, 0, false);
+        this.ghosts[0] = new Ghost(0, 0, false, 0);
+		this.ghosts[1] = new Ghost(0, 0, false, 0);
+		this.ghosts[2] = new Ghost(0, 0, false, 0);
+		this.ghosts[3] = new Ghost(0, 0, false, 0);
         
         this.controller = new PacmanController();
         this.painter = new PacmanPainter(this, this.labyrinth, this.pacman, this.ghosts);
-        this.score = score;
-		
+        
+        this.time = 0;
+        this.pauseTime = 0;
+        this.score = 0;
+        this.valGomme = 30;
+        this.inLevel = false;
 		
 		BufferedReader helpReader;
 		try {
@@ -64,15 +71,42 @@ public class PacmanGame implements Game {
 	 */
 	@Override
 	public void evolve(Cmd commande) {
-		System.out.println("Execute " + commande);
-		System.out.println("Execute " + commande);
-		pacman.move(this, commande, labyrinth);
+		
+		if (pauseTime > 0) {
+			pauseTime -= 1;
+		}
+		else {
+			System.out.println("Execute " + commande);
+			System.out.println("Execute " + commande);
+			pacman.move(this, commande, labyrinth); // Deplacement de Pacman
+			for (int i=0; i<4; i++) { // Deplacement des fantomes
+				ghosts[i].move(this, commande, labyrinth);
+			}
+			
+			// Si modifications ici, penser a modifier choixCommandeGhost dans ghost.java, ligne "// 
+			if (this.time < 30 && this.inLevel == true) { // Spawner verrouille initialement
+				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
+				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
+			}
+			else if (this.time == 35 && this.inLevel == true) { // Spawner ouvert
+				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
+				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 0);
+			}
+			else if (this.time == 65 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
+				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
+				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
+			}
+		}
+		
+		this.time += 1; // Une frame s'est ecoulee
 	}
 	
 	public void startMap() {
 		// Nouvelle carte pour la nouvelle partie
 		// Remplacer par this.labyrinth = new Labyrinth(this, "Debug");  pour salle de debug
 		this.labyrinth = new Labyrinth(this);
+		this.inLevel = true;
+		this.time = 0;
 		
 		painter.setLabyrinth(this.labyrinth);
 		
@@ -82,16 +116,20 @@ public class PacmanGame implements Game {
 		
 		// Apparition des fantômes à côté du générateur
 		int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
-		ghosts[0] = new Ghost(20*(coordonnees_gene[0] - 2), 20*coordonnees_gene[1], true);
-		ghosts[1] = new Ghost(20*(coordonnees_gene[0] - 1), 20*coordonnees_gene[1], true);
-		ghosts[2] = new Ghost(20*(coordonnees_gene[0] + 1), 20*coordonnees_gene[1], true);
-		ghosts[3] = new Ghost(20*(coordonnees_gene[0] + 2), 20*coordonnees_gene[1], true);
+		ghosts[0] = new Ghost(20*(coordonnees_gene[0]-1), 20*(coordonnees_gene[1]), true, 16);
+		ghosts[1] = new Ghost(20*(coordonnees_gene[0]-1), 20*(coordonnees_gene[1]-1), true, 9);
+		ghosts[2] = new Ghost(20*(coordonnees_gene[0]+1), 20*(coordonnees_gene[1]), true, 7);
+		ghosts[3] = new Ghost(20*(coordonnees_gene[0]+1), 20*(coordonnees_gene[1]-1), true, 3);
 	}
 	
 	public void startMenu() {
-		// Nouvelle carte pour la nouvelle partie
+		// Carte du menu
 		this.labyrinth = new Labyrinth(this, "Menu");
+		this.inLevel = false;
+		this.time = 0;
+		
 		painter.setLabyrinth(this.labyrinth);
+		
 		
 		// Pacman revient en (1,1)
 		pacman.setX(20);
@@ -103,8 +141,12 @@ public class PacmanGame implements Game {
 		for (int i=0; i<4; i++) { // On cache les fantomes
 			ghosts[i].setShow(false);
 		}
+		
+		this.pauseTime = 25; // Temps d'affichage de l'ecran de victoire = pause
+		
+		this.valGomme += 5; // Bonus de série de victoires
 		painter.drawWinScreen(); // On affiche l'ecran de victoire
-		this.startMenu(); // Et on revient au menu
+		this.startMap(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
 	}
 	
 	public Pacman getPacman() {
@@ -116,15 +158,23 @@ public class PacmanGame implements Game {
     }
 	
 	public int getScore() {
-		return score;
+		return this.score;
 	}
 	
 	public void setScore(int newScore) {
-		score = newScore;
+		this.score = newScore;
 	}
 	
 	public void addScore(int scoreBonus) {
-		score += scoreBonus;
+		this.score += scoreBonus;
+	}
+	
+	public int getTime() {
+		return this.time;
+	}
+	
+	public int getValGomme() {
+		return this.valGomme;
 	}
 	
 	public PacmanPainter getPainter() {

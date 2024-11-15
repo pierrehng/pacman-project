@@ -7,11 +7,13 @@ public class Ghost extends Entity {
 
 	private Boolean show;
 	private int skill;
+	private int extraSlowness;
 
 	public Ghost(int x0, int y0, Boolean show, int skill) {
 		super("Ghost", x0, y0);
 		this.show = show;
 		this.skill = skill;
+		this.extraSlowness = 0;
 	}
 	
 	private String commandeGhost = "IDLE";
@@ -112,18 +114,19 @@ public class Ghost extends Entity {
 			
 			// Choix final de la direction
 			
-			// Affichage /////////////////////
-			for (int i=0; i<5; i++) {
-				System.out.print(illegalDir[i]);
-				System.out.print(" ");
-			}
+			// Affichage debug /////////////////////
+			// for (int i=0; i<5; i++) {
+			//	System.out.print(illegalDir[i]);
+			//	System.out.print(" ");
+			// }
 			//////////////////////////////////
 			
 			int erreur = 0;
 			
 			// Erreur desactivee si les fantomes doivent sortir du spawner
-			if (game.getTime() > 35 && game.getTime() < 65) {
-				prio[0] = "UP"; // Les fantomes doivent sortir du spawner ////////////////////////////////////////////////
+			if (game.getTime() > 35 && game.getTime() < 55) { // Les fantomes doivent sortir du spawner ////////////////////////////////////////////////
+				prio[0] = "UP"; 
+				illegalDir[2] = "DOWN";
 			}
 			// Sinon, roll erreur
 			else {
@@ -159,7 +162,7 @@ public class Ghost extends Entity {
 	@Override
 	public void move(PacmanGame game, Cmd commande, Labyrinth labyrinth) {
 		
-		if (game.getTime() % 2 == 0) { // Division de la vitesse par 2, sinon c'est VRAIMENT dur
+		if (game.getTime() % (2 + this.extraSlowness) == 0) { // Activation du deplacement ou non selon vitesse du fantome et temps actuel
 			/* ### Affichage ### */
 			// System.out.print("Coord Ghost : ");
 			// System.out.print(this.getCell()[1] + "/" + labyrinth.getHeight());
@@ -234,5 +237,9 @@ public class Ghost extends Entity {
 
 	public boolean getShow() {
 		return this.show;
+	}
+	
+	public void setExtraSlowness(int extraSlownessValue) {
+		this.extraSlowness = extraSlownessValue;
 	}
 }

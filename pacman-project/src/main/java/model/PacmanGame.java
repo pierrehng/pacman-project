@@ -92,7 +92,7 @@ public class PacmanGame implements Game {
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 0);
 			}
-			else if (this.time == 65 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
+			else if (this.time == 55 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
 			}

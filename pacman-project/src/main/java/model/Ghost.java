@@ -124,7 +124,7 @@ public class Ghost extends Entity {
 			int erreur = 0;
 			
 			// Erreur desactivee si les fantomes doivent sortir du spawner
-			if (game.getTime() > 35 && game.getTime() < 55) { // Les fantomes doivent sortir du spawner ////////////////////////////////////////////////
+			if (game.getTime() > 50 && game.getTime() < 70) { // Les fantomes doivent sortir du spawner ////////////////////////////////////////////////
 				prio[0] = "UP"; 
 				illegalDir[2] = "DOWN";
 			}

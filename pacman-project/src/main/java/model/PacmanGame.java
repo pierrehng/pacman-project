@@ -83,16 +83,16 @@ public class PacmanGame implements Game {
 				ghosts[i].move(this, commande, labyrinth);
 			}
 			
-			// Si modifications ici, penser a modifier choixCommandeGhost dans ghost.java, ligne "// 
-			if (this.time < 30 && this.inLevel == true) { // Spawner verrouille initialement
+			// Si modifications ici, penser a modifier choixCommandeGhost dans ghost.java, ligne "// Les fantomes doivent sortir du spawner //////////"
+			if (this.time < 50 && this.inLevel == true) { // Spawner verrouille initialement
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
 			}
-			else if (this.time == 35 && this.inLevel == true) { // Spawner ouvert
+			else if (this.time == 50 && this.inLevel == true) { // Spawner ouvert
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 0);
 			}
-			else if (this.time == 55 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
+			else if (this.time == 70 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
 			}
@@ -114,7 +114,7 @@ public class PacmanGame implements Game {
 		pacman.setX(20);
 		pacman.setY(20);
 		
-		// Apparition des fantômes à côté du générateur
+		// Apparition des fantomes a cote du generateur
 		int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 		ghosts[0] = new Ghost(20*(coordonnees_gene[0]-1), 20*(coordonnees_gene[1]), true, 16);
 		ghosts[1] = new Ghost(20*(coordonnees_gene[0]-1), 20*(coordonnees_gene[1]-1), true, 9);
@@ -129,7 +129,6 @@ public class PacmanGame implements Game {
 		this.time = 0;
 		
 		painter.setLabyrinth(this.labyrinth);
-		
 		
 		// Pacman revient en (1,1)
 		pacman.setX(20);

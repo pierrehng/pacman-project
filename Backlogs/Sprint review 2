@@ -1,0 +1,30 @@
+Sprint review 2
+
+Objectif du sprint :
+Ajout des fantômes qui poursuivent l'avatar du joueur, interface en début et fin de partie, pouvoirs ramassables
+
+Les fantômes et l'interface ont été mis en place, il reste quelques bugs à corriger.
+L'ajout de pouvoirs ramassables est repoussé au sprint suivant et dépendra des conséquences du contact avec les fantômes (système de PV / bouclier ?).
+
+Détails :
+
+I. Fantômes 
+
+• Apparition en début de partie de 4 fantômes autour d'un générateur invisible
+• Déplacement : sortie du générateur puis algorithme de minimisation de la distance fantôme-joueur
+• L'algorithme de déplacement tient compte de la présence de murs
+• Les fantômes ne se rendent pas aux extrémités de la carte et n'ont pas la possibilité de se téléporter d'un bout à l'autre.
+• Les fantômes sont personnalisés par un système de précision et de probabilité d'erreur. Certains fantômes poursuivent mieux l'avatar du joueur que d'autres.
+
+• Sous certaines conditions, les fantômes ne sortent pas du générateur assez vite, et le joueur a le temps de s'y enfermer.
+• Contact avec le joueur pas encore traité.
+
+II. Démarrage et fin du jeu
+• Menu de démarrage sous forme d'une carte jouable spéciale. On lance une partie ou on quitte le jeu en se déplaçant sur la case correspondante.
+• Détection de fin de partie et écran de victoire quand toutes les gommes sont ramassées puis passage au niveau suivant. Augmentation du gain de score pour chaque niveau terminé.
+
+III. Eléments de jeu
+• Le générateur de fantômes ne s'ouvre que pendant quelques secondes pour que les fantômes s'en échappent.
+
+• Il reste à rajouter des pouvoirs.
+

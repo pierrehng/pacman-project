@@ -1,6 +1,4 @@
-# PACMAN Project
-
-## Bienvenue !
+# PACMAN Project - Bienvenue !
 
 ## Présentation du jeu
 

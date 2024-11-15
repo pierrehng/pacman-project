@@ -54,6 +54,7 @@ public class PacmanPainter implements GamePainter {
 
 		Color darkb1 = new Color(0, 23, 50);
 		Color darkb2 = new Color(0, 23, 80);
+		Color brown = new Color(220, 140, 0);
 
 		for (int l = 0; l < this.labyrinth.getHeight(); l++) {
 			for (int c = 0; c < this.labyrinth.getWidth(); c++) {
@@ -98,8 +99,10 @@ public class PacmanPainter implements GamePainter {
 		}
 		
 		// Dessin de Pacman
-		crayon.setColor(Color.orange);
+		crayon.setColor(brown);
 		crayon.fillOval(pacman.getX() + 1, pacman.getY() + 1, 18, 18);
+		crayon.setColor(Color.orange);
+		crayon.fillOval(pacman.getX() + 3, pacman.getY() + 3, 14, 14);
 		
 		// Dessin des fantomes
 		for (int i=0; i<4; i++) {

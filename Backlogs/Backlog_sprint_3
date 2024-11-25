@@ -1,0 +1,28 @@
+Backlog sprint 3
+
+Objectif du sprint :
+Modéliser des interactions entre les fantômes et pacman, introduire des pouvoirs à ramasser et améliorer le README.
+
+Organisation des tâches pour le troisième sprint :
+
+I. Contacts fantômes / pacman 
+Les fantômes poursuivent l'avatar du joueur et peuvent le tuer au contact.
+
+• Collision entre les fantômes et pacman
+
+II. Eléments de jeu
+
+• Pouvoir pour attaquer les fantômes
+• Pouvoir pour ralentir les fantômes
+• Bouclier qui annule la prochaine attaque
+
+III. Interfaces graphiques
+
+• Faire apparaître les objets sur le labyrinthe
+
+
+Répartition du travail :
+
+- Toute l'équipe devra travailler sur les intéractions entre les fantômes et pacman.
+- Robin et Adrien s'occupent de la vérification des contacts entre les fantômes et pacman
+- Pierre et Léo s'occupent des éléments de jeu

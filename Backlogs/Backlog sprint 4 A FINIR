@@ -11,6 +11,11 @@ Organisation des tâches et gestion du temps pour le quatrième sprint :
 
 I. Code JAVA
 
+• Corriger les bugs :
+  - Résoudre le problème de la sortie des fantômes ;
+  - Modifier le menu "A VENIR"
+  - Problème de détection quand les fantômes et pacman échangent de places (position avant vs position après)
+
 • Contacts entre les fantômes et le Pacman : 
   - Collision entre eux ;
   - Perte de points de vie de pacman au contact de fantômes ;
@@ -22,7 +27,8 @@ I. Code JAVA
     * Bouclier qui annule la prochaine attaque ;
 
 • Interfaces graphiques du jeu
-  - Modéliser les pouvoirs ;
+  - Afficher le nombre de vie ;
+  - Modéliser les icones des pouvoirs ;
   - Faire apparaître les objets sur le labyrinthe ;
   - Ecrans de victoire et de défaite avec le score obtenu ;
 
@@ -30,13 +36,15 @@ I. Code JAVA
 II. Diagramme de classe - UML
 
 • Trouver un logiciel de création de diagramme depuis un projet JAVA 
-
+Logiciel : https://marcautran.developpez.com/tutoriels/eclipse/uml-designer/ NOP
+https://www.visual-paradigm.com/support/documents/vpuserguide/2381/2382/66486_overviewandi.html
+https://www.visual-paradigm.com/support/documents/vpuserguide/2381/2382_eclipseinteg.html
 
 III. Tests JUNIT
 
 • Choisir les tests :
-  - Ecran de mort - affichage défaite ;
-  - Ecran de victoire ;
+  - Defaite du pacman (nombre de vie et écran défaite) ;
+  - Victoire (nombre de points et écran de victoire) ;
   - Sortie de tous les fantômes de leur gage au début du niveau ;
   - Cohérence des collisions ;
   - 

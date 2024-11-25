@@ -30,6 +30,7 @@ public class PacmanPainter implements GamePainter {
 	private PacmanGame game;
 	private Ghost[] ghosts;
 	private int winScreenTime; // Temps restant d'affichage de l'ecran de victoire
+	private int loseScreenTime;
 
 	/**
 	 * appelle constructeur parent
@@ -42,6 +43,7 @@ public class PacmanPainter implements GamePainter {
 		this.ghosts = ghosts;
 		this.game = game;
 		this.winScreenTime = 0;
+		this.loseScreenTime = 0;
 	}
 
 	/**
@@ -139,6 +141,10 @@ public class PacmanPainter implements GamePainter {
 		crayon.setFont(new Font("Monospaced", Font.BOLD, 20));
 		crayon.drawString(String.valueOf(game.getScore()), 5, labyrinth.getHeight() * HEIGHT);
 		
+		crayon.setColor(Color.green);
+		crayon.setFont(new Font("Monospaced", Font.BOLD, 20));
+		crayon.drawString(String.valueOf(game.getLives()), 5, labyrinth.getHeight() * HEIGHT - 20);
+		
 		// ##### Affichage du menu #####
 		if (labyrinth.getName() == "Menu") {
 			// Titre
@@ -169,6 +175,19 @@ public class PacmanPainter implements GamePainter {
 			crayon.drawString(String.valueOf(this.winScreenTime / 9 + 1), 215, 375);
 			this.winScreenTime = this.winScreenTime - 1;
 		}
+		if (this.loseScreenTime > 0) {
+			crayon.setColor(darkb2);
+			crayon.fillRect(0, 0, 500, 500);
+			
+			crayon.setColor(Color.orange);
+			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
+			crayon.drawString("Défaite !", 40, 180);
+			crayon.setFont(new Font("Monospaced", Font.PLAIN, 20));
+			crayon.drawString("On se revoit au menu", 130, 300);
+			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
+			crayon.drawString(String.valueOf(this.loseScreenTime / 9 + 1), 215, 375);
+			this.loseScreenTime = this.loseScreenTime - 1;
+		}
 	}
 
 	@Override
@@ -187,6 +206,10 @@ public class PacmanPainter implements GamePainter {
 	
 	public void drawWinScreen() {
 		this.winScreenTime = 25; // On affiche l'ecran de victoire sur 15 tours.
+	}
+	
+	public void drawLoseScreen() {
+		this.loseScreenTime = 25;
 	}
 
 }

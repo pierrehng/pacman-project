@@ -209,7 +209,7 @@ public class Labyrinth {
 					};
 				this.map = mapD;
 				this.name = "Debug";
-				this.goal = 100;
+				this.goal = 50;
 		}
 		
 	}

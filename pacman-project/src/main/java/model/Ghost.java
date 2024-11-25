@@ -6,7 +6,7 @@ import java.util.Random;
 public class Ghost extends Entity {
 
 	private Boolean show;
-	private int skill;
+	private int skill;						// proba qu'il se trompe de chemin
 	private int extraSlowness;
 
 	public Ghost(int x0, int y0, Boolean show, int skill) {
@@ -241,5 +241,25 @@ public class Ghost extends Entity {
 	
 	public void setExtraSlowness(int extraSlownessValue) {
 		this.extraSlowness = extraSlownessValue;
+	}
+	
+	public void verifcollision(PacmanGame game, Pacman pacman) {
+		if (this.getShow() == true) {
+			int[] posGhost = this.getCell();
+			int gx = posGhost[0];
+			int gy = posGhost[1];
+			
+			int[] posPacman = pacman.getCell();
+			int px = posPacman[0];
+			int py = posPacman[1];
+			
+			if (px == gx && py == gy && game.getIframes()==0){
+				game.loseLife();
+				game.setIframes(10);
+				
+			// problème de détection quand les fantomes et pacman échange de place 
+			// faire une détectection sur position avant vs position après 
+			}
+		}
 	}
 }

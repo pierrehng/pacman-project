@@ -26,6 +26,8 @@ public class PacmanGame implements Game {
     private int time;
     private int pauseTime;
     private Boolean inLevel;
+    private int iframes = 0;
+    private int lives;
 	
 	/**
 	 * Constructeur avec fichier source pour le help
@@ -35,8 +37,8 @@ public class PacmanGame implements Game {
 		
 		this.labyrinth = new Labyrinth(this, "Menu");
 		
-        this.pacman = new Pacman(20, 20);
-        this.ghosts = new Ghost[4];
+        this.pacman = new Pacman(20, 20);						// position initiale
+        this.ghosts = new Ghost[4];								// création des fantomes
         this.ghosts[0] = new Ghost(0, 0, false, 0);
 		this.ghosts[1] = new Ghost(0, 0, false, 0);
 		this.ghosts[2] = new Ghost(0, 0, false, 0);
@@ -50,6 +52,8 @@ public class PacmanGame implements Game {
         this.score = 0;
         this.valGomme = 30;
         this.inLevel = false;
+        this.lives = 1;
+        this.iframes = 0;
 		
 		BufferedReader helpReader;
 		try {
@@ -76,19 +80,23 @@ public class PacmanGame implements Game {
 			pauseTime -= 1;
 		}
 		else {
+			if (iframes > 0) {
+				iframes -= 1;
+			}
 			System.out.println("Execute " + commande);
 			System.out.println("Execute " + commande);
 			pacman.move(this, commande, labyrinth); // Deplacement de Pacman
 			for (int i=0; i<4; i++) { // Deplacement des fantomes
 				ghosts[i].move(this, commande, labyrinth);
+				ghosts[i].verifcollision(this,pacman);
 			}
 			
 			// Si modifications ici, penser a modifier choixCommandeGhost dans ghost.java, ligne "// Les fantomes doivent sortir du spawner //////////"
-			if (this.time < 50 && this.inLevel == true) { // Spawner verrouille initialement
+			if (this.time < 30 && this.inLevel == true) { // Spawner verrouille initialement
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
 			}
-			else if (this.time == 50 && this.inLevel == true) { // Spawner ouvert
+			else if (this.time == 30 && this.inLevel == true) { // Spawner ouvert
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 0);
 			}
@@ -97,7 +105,9 @@ public class PacmanGame implements Game {
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
 			}
 		}
-		
+		if (this.lives <= 0) {
+			this.endGame();
+		}
 		this.time += 1; // Une frame s'est ecoulee
 	}
 	
@@ -143,6 +153,7 @@ public class PacmanGame implements Game {
 		
 		this.pauseTime = 25; // Temps d'affichage de l'ecran de victoire = pause
 		
+		this.lives+=1;
 		this.valGomme += 5; // Bonus de série de victoires
 		painter.drawWinScreen(); // On affiche l'ecran de victoire
 		this.startMap(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
@@ -179,6 +190,22 @@ public class PacmanGame implements Game {
 	public PacmanPainter getPainter() {
 		return this.painter;
 	}
+	
+	public int getLives() {
+		return this.lives;
+	}
+	
+	public void loseLife() {
+		this.lives -= 1;
+	}
+	
+	public int getIframes() {
+		return this.iframes;
+	}
+	
+	public void setIframes(int newIFrames) {
+		this.iframes = newIFrames;
+	}
 
 	/**
 	 * verifier si le jeu est fini
@@ -191,5 +218,18 @@ public class PacmanGame implements Game {
 		// ### Pour arret si objectif atteint :
 		// return (this.score >= labyrinth.getGoal());
 	}
-
+	public void endGame() {
+		for (int i=0; i<4; i++) { // On cache les fantomes
+			ghosts[i].setShow(false);
+		}
+		this.score = 0;
+		this.pauseTime = 25; // Temps d'affichage de l'ecran de victoire = pause
+		this.lives = 10;
+		this.valGomme = 30; // Bonus de série de victoires
+		painter.drawLoseScreen(); // On affiche l'ecran de victoire
+		this.startMenu(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
+	}
+	
+		
+	
 }

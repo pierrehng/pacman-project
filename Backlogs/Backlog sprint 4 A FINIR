@@ -1,0 +1,42 @@
+Backlog sprint 4
+
+Objectif du sprint :
+Obtenir une version finale du jeu
+
+
+Ce sprint représente le sprint final. Nous devons finaliser le projet PACMAN en fournissant un code JAVA fonctionnel du jeu, une représentation du projet à l'aide de diagrammes de classes UML et effectuer des tests JUNIT pour vérifier que les fonctionnalités du jeu.
+
+
+Organisation des tâches et gestion du temps pour le quatrième sprint :
+
+I. Code JAVA
+
+• Contacts entre les fantômes et le Pacman : 
+  - Collision entre eux ;
+  - Perte de points de vie de pacman au contact de fantômes ;
+
+• Eléments de jeu
+  - Mettre à jour les pouvoirs du pacman :
+    * Pouvoir pour attaquer les fantômes
+    * Pouvoir pour ralentir les fantômes
+    * Bouclier qui annule la prochaine attaque
+
+• Interfaces graphiques du jeu
+  - Modéliser les pouvoirs 
+  - Faire apparaître les objets sur le labyrinthe
+
+
+II. Diagramme de classe - UML
+
+• les classes 
+
+
+III. Tests JUNIT
+
+• 
+
+
+Répartition du travail :
+
+- 
+- 

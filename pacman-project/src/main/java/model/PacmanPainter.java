@@ -60,7 +60,7 @@ public class PacmanPainter implements GamePainter {
 
 		for (int l = 0; l < this.labyrinth.getHeight(); l++) {
 			for (int c = 0; c < this.labyrinth.getWidth(); c++) {
-				if (this.labyrinth.getCellType(l, c) > 5) { // mur
+				if (this.labyrinth.getCellType(l, c) > 6) { // mur
 
 					if ((c + l) % 2 == 0) {
 						crayon.setColor(darkb1);
@@ -186,7 +186,7 @@ public class PacmanPainter implements GamePainter {
 			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
 			crayon.drawString("Défaite !", 40, 180);
 			crayon.setFont(new Font("Monospaced", Font.PLAIN, 20));
-			crayon.drawString("On se revoit au menu", 130, 300);
+			crayon.drawString("Retour au menu...", 145, 300);
 			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
 			crayon.drawString(String.valueOf(this.loseScreenTime / 9 + 1), 215, 375);
 			this.loseScreenTime = this.loseScreenTime - 1;

@@ -13,11 +13,11 @@ I. Code JAVA
 
 • Corriger les bugs :
   - Résoudre le problème de la sortie des fantômes ;
-  - Modifier le menu "A VENIR"
-  - Problème de détection quand les fantômes et pacman échangent de places (position avant vs position après)
+  - Modifier le menu "A VENIR" (2h)
+  - Problème de détection quand les fantômes et pacman échangent de places (position avant vs position après) (1h)
 
-• Contacts entre les fantômes et le Pacman : 
-  - Collision entre eux ;
+• Contacts entre les fantômes et le Pacman : (1h)
+  - Collision entre eux ; 
   - Perte de points de vie de pacman au contact de fantômes ;
 
 • Eléments de jeu
@@ -27,10 +27,10 @@ I. Code JAVA
     * Bouclier qui annule la prochaine attaque ;
 
 • Interfaces graphiques du jeu
-  - Afficher le nombre de vie ;
+  - Afficher le nombre de vie ; (30 min)
   - Modéliser les icones des pouvoirs ;
   - Faire apparaître les objets sur le labyrinthe ;
-  - Ecrans de victoire et de défaite avec le score obtenu ;
+  - Ecrans de victoire et de défaite avec le score obtenu ; (2h)
 
 
 II. Diagramme de classe - UML
@@ -52,12 +52,10 @@ III. Tests JUNIT
 • Effectuer les tests JUNIT
 
 
-
 IV. Préparer la présentation du projet
 
 • Améliorer le README en précisant davantage les étapes de lancer du jeu (lignes de commande Maven, illustrations)
 • Mettre en commun les différentes parties du code pour pouvoir les expliquer
-•  
 
 
 Répartition du travail :

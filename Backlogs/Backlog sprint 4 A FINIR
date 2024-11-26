@@ -3,56 +3,57 @@ Backlog sprint 4
 Objectif du sprint :
 Obtenir une version finale du jeu
 
-
-Ce sprint représente le sprint final. Nous devons finaliser le projet PACMAN en fournissant un code JAVA fonctionnel du jeu, une représentation du projet à l'aide de diagrammes de classes UML et effectuer des tests JUNIT pour vérifier que les fonctionnalités du jeu.
+Ce sprint est le sprint final. Nous devons finaliser le projet Pacman en fournissant un code Java fonctionnel du jeu, une représentation du projet à l'aide de diagrammes de classes UML et effectuer des tests JUnit pour vérifier que les fonctionnalités du jeu soient correctement implémentées.
 
 
 Organisation des tâches et gestion du temps pour le quatrième sprint :
 
-I. Code JAVA
+I. Code Java (12h)
 
 • Corriger les bugs :
-  - Résoudre le problème de la sortie des fantômes ;
+  - Résoudre le problème de la sortie des fantômes (1h);
   - Modifier le menu "A VENIR" (2h)
-  - Problème de détection quand les fantômes et pacman échangent de places (position avant vs position après) (1h)
+  - Problème de détection quand les fantômes et pacman échangent de places (position avant vs position après) (2h)
 
 • Contacts entre les fantômes et le Pacman : (1h)
   - Collision entre eux ; 
-  - Perte de points de vie de pacman au contact de fantômes ;
+  - Perte de points de vie de Pacman au contact de fantômes ;
 
 • Eléments de jeu
-  - Mettre à jour les pouvoirs du pacman :
-    * Pouvoir pour attaquer les fantômes ;
+  - Mettre à jour les pouvoirs de Pacman : (5h)
+    * Invincibilité temporaire ;
     * Pouvoir pour ralentir les fantômes ;
-    * Bouclier qui annule la prochaine attaque ;
+    * Bouclier qui annule la prochaine attaque
+  - Ajouter de nouvelles cartes parmi les labyrinthes disponibles
 
-• Interfaces graphiques du jeu
-  - Afficher le nombre de vie ; (30 min)
-  - Modéliser les icones des pouvoirs ;
+• Interface graphique du jeu
+  - Afficher le nombre de vies ; (30 min)
+  - Modéliser les icônes des pouvoirs ;
   - Faire apparaître les objets sur le labyrinthe ;
   - Ecrans de victoire et de défaite avec le score obtenu ; (2h)
 
 
-II. Diagramme de classe - UML
+II. Diagramme de classe - UML (8h)
 
-• Trouver un logiciel de création de diagramme depuis un projet JAVA 
+• Trouver un logiciel de création de diagramme depuis un projet Java
 Logiciel : https://marcautran.developpez.com/tutoriels/eclipse/uml-designer/ NOP
 https://www.visual-paradigm.com/support/documents/vpuserguide/2381/2382/66486_overviewandi.html
 https://www.visual-paradigm.com/support/documents/vpuserguide/2381/2382_eclipseinteg.html
 
-III. Tests JUNIT
+III. Tests JUnit (8h)
 
 • Choisir les tests :
-  - Defaite du pacman (nombre de vie et écran défaite) ;
+  - Défaite de Pacman (nombre de vies et écran de défaite) ;
   - Victoire (nombre de points et écran de victoire) ;
   - Sortie de tous les fantômes de leur gage au début du niveau ;
-  - Cohérence des collisions ;
-  - 
+  - Position et déplacement des éléments sur le plateau de jeu ;
+  - Cohérence des collisions
+  
 
-• Effectuer les tests JUNIT
+• Ecrire et effectuer les tests JUNIT 
 
 
-IV. Préparer la présentation du projet
+IV. Préparer la présentation du projet (2h)
 
 • Améliorer le README en précisant davantage les étapes de lancer du jeu (lignes de commande Maven, illustrations)
 • Mettre en commun les différentes parties du code pour pouvoir les expliquer
@@ -60,5 +61,6 @@ IV. Préparer la présentation du projet
 
 Répartition du travail :
 
-- 
-- 
+Concernant le code Java,
+• 
+

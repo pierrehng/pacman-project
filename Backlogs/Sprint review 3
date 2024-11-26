@@ -1,0 +1,12 @@
+Objectif du sprint :
+Modéliser des interactions entre les fantômes et pacman, introduire des pouvoirs à ramasser et améliorer le README.
+
+Nous n'avons pour l'instant ajouté que la détection de collision entre les fantômes et Pacman.
+Le reste du travail prévu pour le sprint 3 est repoussé au sprint 4.
+
+Détails :
+
+• Collision entre les fantômes et Pacman : en cas de contact, un écran de défaite s'affiche puis le joueur retourne au menu.
+Il reste un défaut à corriger : si Pacman et le fantôme se croisent alors que les deux sont en cours de déplacement, le contact n'est pas détecté.
+
+• Eléments de jeu et interface : l'ajout de pouvoirs et leur affichage sont repoussés au sprint 4.

@@ -12,6 +12,7 @@ import engine.GameController;
  */
 public class PacmanController implements GameController {
 
+	private PacmanGame game;
 	/**
 	 * Commande en cours
 	 */
@@ -20,8 +21,9 @@ public class PacmanController implements GameController {
 	/**
 	 * Construction du controleur par defaut le controleur n'a pas de commande
 	 */
-	public PacmanController() {
+	public PacmanController(PacmanGame game) {
 		this.commandeEnCours = Cmd.IDLE;
+		this.game = game;
 	}
 
 	/**
@@ -60,18 +62,34 @@ public class PacmanController implements GameController {
 		case 'S':
 			this.commandeEnCours = Cmd.DOWN;
 			break;
+		// Si on appuie sur touche du haut, la commande joueur est bas
 		case KeyEvent.VK_UP:
 			this.commandeEnCours = Cmd.UP;
 			break;
+		// Si on appuie sur touche du bas, la commande joueur est bas
 		case KeyEvent.VK_DOWN:
 			this.commandeEnCours = Cmd.DOWN;
 			break;
+		// Si on appuie sur touche du gauche, la commande joueur est à gauche
 		case KeyEvent.VK_LEFT:
 			this.commandeEnCours = Cmd.LEFT;
 			break;
+		// Si on appuie sur touche du droite, la commande joueur est à droite
 		case KeyEvent.VK_RIGHT:
 			this.commandeEnCours = Cmd.RIGHT;
 			break;
+		// Touche pour poser le trap
+		case 'e':
+		case 'E':
+			this.commandeEnCours = Cmd.E;
+			break;
+		// Touche pour retourner au menu
+ 		case 'm':
+ 		case 'M':
+ 			game.startMenu();
+ 			System.out.println("*******************************");
+ 			break;
+			
 		}
 
 	}

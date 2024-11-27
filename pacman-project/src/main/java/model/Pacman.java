@@ -89,6 +89,11 @@ public class Pacman extends Entity {
 			if (this.getCell()[0] == 3 && this.getCell()[1] == 9) {
 				game.startMap(); // Choix et affichage de la carte pour commencer la partie
 			}
+			if (this.getCell()[0] == 22 && this.getCell()[1] == 15) {
+				// rajouter une image qui présente les commandes du jeu 
+				// faire un bouton retour menu 'M'
+				
+			}
 			else if (this.getCell()[0] == 3 && this.getCell()[1] == 19) {
 				System.exit(0);
 			}
@@ -99,6 +104,40 @@ public class Pacman extends Entity {
 		if (game.getScore() >= labyrinth.getGoal()) {
 			game.win();
 		}
+	}
+	
+	// on peut aussi faire :
+		// si le perso passe sur une case commune au maps, il récupère un trap
+		// qu'il peut déposer et le premier fantome qui passe est immobilisé pendant x
+		// frames
+		// si trop compliqué faire que le trap reste
+		// rajouter un int trap dans pacman set à O et rajouter dans evolve un if sur la
+		// position où recup
+		// le trap qui change le int à 1 (pas oublié de rajouter les frames pour pas
+		// qu'il en prenne plusieurs d'un coup)
+		// poser le trap ?
+		// nouvelle touche dans controller : E
+		// créer une icone
+		// et faire la réaction du fantome et faire disparaitre le fantome
+
+	public void recupTrap(PacmanGame game, Labyrinth labyrinth) {
+		int[] posPacman = this.getCell();
+			int px = posPacman[0];
+			int py = posPacman[1];
+
+			if (labyrinth.getCellType(py,px) == 2) { // la sortie des fantomes est pas au meme endroit selon les maps
+				game.taketrap();
+				labyrinth.setCellType(py, px, 0);
+			}
+		}
+
+	public void poserTrap(PacmanGame game, Labyrinth labyrinth) {
+		int[] posPacman = this.getCell();
+		int xtrap = posPacman[0];
+		int ytrap = posPacman[1];
+
+		labyrinth.setCellType(ytrap, xtrap, -2);
+		game.posetrap();
 	}
 
 }

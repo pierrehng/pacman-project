@@ -28,6 +28,7 @@ public class PacmanGame implements Game {
     private Boolean inLevel;
     private int iframes = 0;
     private int lives;
+    private int trap;
 	
 	/**
 	 * Constructeur avec fichier source pour le help
@@ -44,7 +45,7 @@ public class PacmanGame implements Game {
 		this.ghosts[2] = new Ghost(0, 0, false, 0);
 		this.ghosts[3] = new Ghost(0, 0, false, 0);
         
-        this.controller = new PacmanController();
+        this.controller = new PacmanController(this);
         this.painter = new PacmanPainter(this, this.labyrinth, this.pacman, this.ghosts);
         
         this.time = 0;
@@ -54,6 +55,7 @@ public class PacmanGame implements Game {
         this.inLevel = false;
         this.lives = 1;
         this.iframes = 0;
+        this.trap = 0;
 		
 		BufferedReader helpReader;
 		try {
@@ -86,10 +88,17 @@ public class PacmanGame implements Game {
 			System.out.println("Execute " + commande);
 			System.out.println("Execute " + commande);
 			pacman.move(this, commande, labyrinth); // Deplacement de Pacman
+			pacman.recupTrap(this,labyrinth);
 			for (int i=0; i<4; i++) { // Deplacement des fantomes
 				ghosts[i].move(this, commande, labyrinth);
-				ghosts[i].verifcollision(this,pacman);
+				ghosts[i].verifCollision(this,pacman);
+				ghosts[i].verifTrap(this, labyrinth);
 			}
+			
+			if (this.getTrap() > 0 && commande == Cmd.E) {
+				pacman.poserTrap(this, labyrinth);
+			}
+
 			
 			// Si modifications ici, penser a modifier choixCommandeGhost dans ghost.java, ligne "// Les fantomes doivent sortir du spawner //////////"
 			if (this.time < 30 && this.inLevel == true) { // Spawner verrouille initialement
@@ -139,6 +148,9 @@ public class PacmanGame implements Game {
 		this.time = 0;
 		
 		painter.setLabyrinth(this.labyrinth);
+		for (int i=0; i<4; i++) { // On cache les fantomes
+			ghosts[i].setShow(false);
+		}
 		
 		// Pacman revient en (1,1)
 		pacman.setX(20);
@@ -207,6 +219,21 @@ public class PacmanGame implements Game {
 		this.iframes = newIFrames;
 	}
 
+
+	public void taketrap() { 
+		this.trap += 1; 
+	}
+
+	public void posetrap( ) { 
+		this.trap -= 1; 
+	}
+
+	public int getTrap() { 
+		return this.trap; 
+	}
+	 
+	
+
 	/**
 	 * verifier si le jeu est fini
 	 */
@@ -223,13 +250,17 @@ public class PacmanGame implements Game {
 			ghosts[i].setShow(false);
 		}
 		this.score = 0;
-		this.pauseTime = 25; // Temps d'affichage de l'ecran de victoire = pause
-		this.lives = 10;
+		this.pauseTime = 25; // Temps d'affichage de l'ecran de defaite = pause
+		this.lives = 1;
 		this.valGomme = 30; // Bonus de série de victoires
 		painter.drawLoseScreen(); // On affiche l'ecran de victoire
 		this.startMenu(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
+		this.trap = 0;
 	}
 	
+	public void returnMenu() {
+		
+	}
 		
 	
 }

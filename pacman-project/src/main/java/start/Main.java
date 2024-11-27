@@ -24,7 +24,7 @@ public class Main {
 		PacmanGame game = new PacmanGame("helpFilePacman.txt");
 		Labyrinth labyrinth = new Labyrinth(game, "Menu");
 		
-		PacmanController controller = new PacmanController();
+		PacmanController controller = new PacmanController(game);
 		
 		// classe qui lance le moteur de jeu generique
 		GameEngineGraphical engine = new GameEngineGraphical(game, game.getPainter(), controller);

@@ -38,9 +38,12 @@ public class Ghost extends Entity {
 		int gy = posGhost[1];
 
 		if (gx >= 1 && gx <= 24 & gy >= 1 && gy <= 23) {
-			// On commence par determiner les directions illegales : pas dans un mur, pas de
-			// retour en arriere
-			String[] illegalDir = { "IDLE", "IDLE", "IDLE", "IDLE", "IDLE" };
+
+			// On commence par determiner les directions illegales : pas de retour en arriere / mur / sortie de carte
+			
+			// Retour en arriere = direction illegale
+			String[] illegalDir = {"IDLE", "IDLE", "IDLE", "IDLE", "IDLE"};
+
 			if (commandeActuelle == "UP") {
 				illegalDir[0] = "DOWN";
 			} else if (commandeActuelle == "DOWN") {
@@ -53,16 +56,19 @@ public class Ghost extends Entity {
 				illegalDir[0] = "IDLE";
 			}
 
-			if (labyrinth.getCellType(gy, gx + 1) > 5 || gx + 1 >= 24) {
+
+			
+			// Cas bord de carte ou mur = direction illegale
+			if (labyrinth.getCellType(gy,gx+1) > 6 || gx+1>=24) {
 				illegalDir[1] = "RIGHT";
 			}
-			if (labyrinth.getCellType(gy + 1, gx) > 5 || gy + 1 >= 23) {
+			if (labyrinth.getCellType(gy+1,gx) > 6 || gy+1>=23) {
 				illegalDir[2] = "DOWN";
 			}
-			if (labyrinth.getCellType(gy, gx - 1) > 5 || gx - 1 <= 0) {
+			if (labyrinth.getCellType(gy,gx-1) > 6 || gx-1<=0) {
 				illegalDir[3] = "LEFT";
 			}
-			if (labyrinth.getCellType(gy - 1, gx) > 5 || gy - 1 <= 0) {
+			if (labyrinth.getCellType(gy-1,gx) > 6 || gy-1<=0) {
 				illegalDir[4] = "UP";
 			}
 
@@ -146,9 +152,10 @@ public class Ghost extends Entity {
 					}
 				}
 			}
-			return "IDLE"; // ne devrait pas se produire
-		} else {
-			return "IDLE"; // A COMPLETER - CAS OU LE GHOST EST A L'EXTREMITE DE LA MAP
+			return "IDLE"; // ne devrait pas se produire sauf bug
+			}
+		else {
+			return "IDLE"; // Cas ou le fantome est a l'extremite de la carte
 		}
 	}
 
@@ -176,8 +183,8 @@ public class Ghost extends Entity {
 				}
 				// x -= 20;
 				this.setX(this.getX() - 20);
-				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
-					// x += 20;
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 6) {
+	//				x += 20;
 					this.setX(this.getX() + 20);
 				}
 				break;
@@ -189,8 +196,8 @@ public class Ghost extends Entity {
 				}
 				// x += 20;
 				this.setX(this.getX() + 20);
-				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
-					// x -= 20;
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 6) {
+	//				x -= 20;
 					this.setX(this.getX() - 20);
 				}
 				break;
@@ -203,8 +210,8 @@ public class Ghost extends Entity {
 				}
 				// y -= 20;
 				this.setY(getY() - 20);
-				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
-					// y += 20;
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 6) {
+	//				y += 20;
 					this.setY(getY() + 20);
 				}
 				break;
@@ -216,8 +223,9 @@ public class Ghost extends Entity {
 				}
 				// y += 20;
 				this.setY(getY() + 20);
-				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
-					// y -= 20;
+
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 6) {
+	//				y -= 20;
 					this.setY(getY() - 20);
 				}
 				break;
@@ -256,7 +264,6 @@ public class Ghost extends Entity {
 			if (px == gx && py == gy && game.getIframes() == 0) {
 				game.loseLife();
 				game.setIframes(10);
-
 				// problème de détection quand les fantomes et pacman échange de place
 				// faire une détectection sur position avant vs position mtn
 				// Comment on a accès à la position précédente ?

@@ -161,6 +161,12 @@ public class PacmanPainter implements GamePainter {
 		crayon.setFont(new Font("Monospaced", Font.BOLD, 20));
 		crayon.drawString(String.valueOf(game.getLives()), 5, labyrinth.getHeight() * HEIGHT - 20);
 		
+		if (game.getTrap() > 0) {
+			crayon.setColor(Color.red);
+			crayon.setFont(new Font("Monospaced", Font.BOLD, 35));
+			crayon.drawString("E", 5, labyrinth.getHeight() * HEIGHT - 40);
+		}
+		
 		// ##### Affichage du menu #####
 		if (labyrinth.getName() == "Menu") {
 			// Titre
@@ -191,6 +197,7 @@ public class PacmanPainter implements GamePainter {
 			crayon.drawString(String.valueOf(this.winScreenTime / 9 + 1), 215, 375);
 			this.winScreenTime = this.winScreenTime - 1;
 		}
+		// ##### Affichage de l'ecran de defaite
 		if (this.loseScreenTime > 0) {
 			crayon.setColor(darkb2);
 			crayon.fillRect(0, 0, 500, 500);

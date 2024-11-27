@@ -263,7 +263,7 @@ public class Ghost extends Entity {
 
 			if (px == gx && py == gy && game.getIframes() == 0) {
 				game.loseLife();
-				game.setIframes(10);
+				game.setIframes(15);
 				// problème de détection quand les fantomes et pacman échange de place
 				// faire une détectection sur position avant vs position mtn
 				// Comment on a accès à la position précédente ?

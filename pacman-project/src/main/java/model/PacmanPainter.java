@@ -139,16 +139,44 @@ public class PacmanPainter implements GamePainter {
 		}
 		
 		// Dessin de Pacman
-		crayon.setColor(brown);
-		if (game.getIframes() > 0) {
-			crayon.setColor(Color.red);
+		
+		if (game.getFlyTime() > 0) { // Skin fantome
+			crayon.setColor(Color.orange);
+			if (game.getTime() % 10 < 5) {
+				crayon.setColor(Color.yellow);
+			}
+			if (game.getIframes() > 0) {
+				crayon.setColor(Color.red);
+			}
+			crayon.fillOval(pacman.getX() + 1, pacman.getY() + 1, 18, 18);
+			crayon.setColor(brown);
+			crayon.fillOval(pacman.getX() + 3, pacman.getY() + 3, 14, 14);
+			
+			// Ecart pattes
+			crayon.setColor(Color.orange);
+			if (game.getTime() % 10 < 5) {
+				crayon.setColor(Color.yellow);
+			}
+			crayon.fillOval(pacman.getX() + 6, pacman.getY() + 10, 8, 8);
+			// OEil gauche
+			crayon.setColor(Color.white);
+			crayon.fillOval(pacman.getX() + 6, pacman.getY() + 6, 3, 3);
+			// OEil droit
+			crayon.setColor(Color.white);
+			crayon.fillOval(pacman.getX() + 11, pacman.getY() + 6, 3, 3);
 		}
-		crayon.fillOval(pacman.getX() + 1, pacman.getY() + 1, 18, 18);
-		crayon.setColor(Color.orange);
-		if (game.getFlyTime() > 0 && game.getTime() % 8 < 4) { // Vol = alterne orange/jaune
-			crayon.setColor(Color.yellow);
+		
+		else {
+			crayon.setColor(brown);
+			if (game.getIframes() > 0) {
+				crayon.setColor(Color.red);
+			}
+			crayon.fillOval(pacman.getX() + 1, pacman.getY() + 1, 18, 18);
+			crayon.setColor(Color.orange);
+			crayon.fillOval(pacman.getX() + 3, pacman.getY() + 3, 14, 14);
 		}
-		crayon.fillOval(pacman.getX() + 3, pacman.getY() + 3, 14, 14);
+		
+		
 		
 		
 		

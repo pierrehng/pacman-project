@@ -94,7 +94,7 @@ public class PacmanGame implements Game {
 			System.out.println("Execute " + commande);
 			System.out.println("Execute " + commande);
 			pacman.move(this, commande, labyrinth); // Deplacement de Pacman
-			pacman.recupTrap(this,labyrinth);
+			pacman.recupBonus(this,labyrinth);
 			for (int i=0; i<4; i++) { // Deplacement des fantomes
 				ghosts[i].move(this, commande, labyrinth);
 				ghosts[i].verifCollision(this,pacman);

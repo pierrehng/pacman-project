@@ -130,7 +130,7 @@ public class Pacman extends Entity {
 		// créer une icone
 		// et faire la réaction du fantome et faire disparaitre le fantome
 
-	public void recupTrap(PacmanGame game, Labyrinth labyrinth) {
+	public void recupBonus(PacmanGame game, Labyrinth labyrinth) {
 		int[] posPacman = this.getCell();
 			int px = posPacman[0];
 			int py = posPacman[1];

@@ -27,6 +27,7 @@ public class PacmanGame implements Game {
     private int pauseTime;
     private Boolean inLevel;
     private int iframes = 0;
+    private int flytime = 0;
     private int lives;
     private int trap;
 	
@@ -53,7 +54,7 @@ public class PacmanGame implements Game {
         this.score = 0;
         this.valGomme = 30;
         this.inLevel = false;
-        this.lives = 1;
+        this.lives = 2;
         this.iframes = 0;
         this.trap = 0;
 		
@@ -85,6 +86,11 @@ public class PacmanGame implements Game {
 			if (iframes > 0) {
 				iframes -= 1;
 			}
+			
+			if (flytime > 0) {
+				flytime -= 1;
+			}
+
 			System.out.println("Execute " + commande);
 			System.out.println("Execute " + commande);
 			pacman.move(this, commande, labyrinth); // Deplacement de Pacman
@@ -107,7 +113,7 @@ public class PacmanGame implements Game {
 			}
 			else if (this.time == 30 && this.inLevel == true) { // Spawner ouvert
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
-				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 6); // Franchissable par fantomes seulement
+				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 7); // Franchissable par fantomes seulement
 			}
 			else if (this.time == 70 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
@@ -139,6 +145,20 @@ public class PacmanGame implements Game {
 		ghosts[1] = new Ghost(20*(coordonnees_gene[0]-1), 20*(coordonnees_gene[1]-1), true, 9);
 		ghosts[2] = new Ghost(20*(coordonnees_gene[0]+1), 20*(coordonnees_gene[1]), true, 7);
 		ghosts[3] = new Ghost(20*(coordonnees_gene[0]+1), 20*(coordonnees_gene[1]-1), true, 3);
+		
+		// Premiere partie plus simple
+		if (this.score <= 1000) {
+			for (int i=0; i<4; i++) {
+				ghosts[i].setExtraSlowness(1);
+			}
+		}
+		
+		// Mode difficile :D
+		if (this.score >= 50000) {
+			for (int i=0; i<4; i++) {
+				ghosts[i].setExtraSlowness(-1);
+			}
+		}
 	}
 	
 	public void startMenu() {
@@ -166,7 +186,7 @@ public class PacmanGame implements Game {
 		this.pauseTime = 25; // Temps d'affichage de l'ecran de victoire = pause
 		
 		this.lives+=1;
-		this.valGomme += 5; // Bonus de série de victoires
+		this.valGomme += 15; // Bonus de série de victoires
 		painter.drawWinScreen(); // On affiche l'ecran de victoire
 		this.startMap(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
 	}
@@ -219,17 +239,24 @@ public class PacmanGame implements Game {
 		this.iframes = newIFrames;
 	}
 
-
-	public void taketrap() { 
+	public void gainTrap() { 
 		this.trap += 1; 
 	}
 
-	public void posetrap( ) { 
+	public void useTrap( ) { 
 		this.trap -= 1; 
 	}
 
 	public int getTrap() { 
 		return this.trap; 
+	}
+	
+	public int getFlyTime() { 
+		return this.flytime; 
+	}
+	
+	public void addFlyTime(int extraflytime) { 
+		this.flytime += extraflytime; 
 	}
 	 
 	

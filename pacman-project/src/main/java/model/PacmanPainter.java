@@ -56,31 +56,50 @@ public class PacmanPainter implements GamePainter {
 
 		Color darkb1 = new Color(0, 23, 50);
 		Color darkb2 = new Color(0, 23, 80);
+		Color blue2 = new Color(30, 150, 180);
+		Color blue3 = new Color(40, 200, 240);
 		Color brown = new Color(220, 140, 0);
 
 		for (int l = 0; l < this.labyrinth.getHeight(); l++) {
 			for (int c = 0; c < this.labyrinth.getWidth(); c++) {
 
-				if (this.labyrinth.getCellType(l, c) == -2) { // Pouvoir disponible
-					crayon.setColor(Color.red);
-					crayon.fillOval(c * WIDTH + 5, l * HEIGHT + 5, 10, 10);
+				if (this.labyrinth.getCellType(l, c) == -2) { // Trap deployee
+					crayon.setColor(brown);
+					crayon.fillOval(c * WIDTH + 3, l * HEIGHT + 3, 14, 14);
 					crayon.setColor(Color.black);
-					crayon.fillOval(c * WIDTH + 7, l * HEIGHT + 7, 6, 6);
+					if (game.getTime() % 20 < 5) {
+						crayon.setColor(Color.red);
+					}
+					crayon.fillOval(c * WIDTH + 6, l * HEIGHT + 6, 8, 8);
 				}
 				if (this.labyrinth.getCellType(l, c) == 1) { // Gommes
 					crayon.setColor(Color.orange);
 					crayon.fillOval(c * WIDTH + 5, l * HEIGHT + 5, 10, 10);
 					crayon.setColor(Color.yellow);
+					if (game.getTime() % 30 > 26) {
+						crayon.setColor(Color.white);
+					}
 					crayon.fillOval(c * WIDTH + 7, l * HEIGHT + 7, 6, 6);
 				}
-				if (this.labyrinth.getCellType(l, c) == 2) { // Pouvoir disponible
+				if (this.labyrinth.getCellType(l, c) == 2) { // Trap ramassable
 					crayon.setColor(Color.blue);
-					crayon.fillOval(c * WIDTH + 5, l * HEIGHT + 5, 10, 10);
-					crayon.setColor(Color.cyan);
+					crayon.fillOval(c * WIDTH + 3, l * HEIGHT + 3, 14, 14);
+					crayon.setColor(Color.black);
+					if (game.getTime() % 20 < 5) {
+						crayon.setColor(Color.cyan);
+					}
 					crayon.fillOval(c * WIDTH + 7, l * HEIGHT + 7, 6, 6);
+				}
+				if (this.labyrinth.getCellType(l, c) == 3) { // Echelle
+					crayon.setColor(brown);
+					crayon.fillRect(c * WIDTH + 3, l * HEIGHT + 3, 3, 14);
+					crayon.fillRect(c * WIDTH + 14, l * HEIGHT + 3, 3, 14);
+					crayon.fillRect(c * WIDTH + 3, l * HEIGHT + 13, 14, 2);
+					crayon.fillRect(c * WIDTH + 3, l * HEIGHT + 9, 14, 2);
+					crayon.fillRect(c * WIDTH + 3, l * HEIGHT + 5, 14, 2);
 				}
 
-				if (this.labyrinth.getCellType(l, c) > 6) { // mur
+				if (this.labyrinth.getCellType(l, c) > 7) { // mur
 
 					if ((c + l) % 2 == 0) {
 						crayon.setColor(darkb1);
@@ -100,6 +119,12 @@ public class PacmanPainter implements GamePainter {
 					int decoy = l * HEIGHT + HEIGHT / 3;
 
 					crayon.setColor(Color.blue);
+					if (game.getTime() % 50 > 43) {
+						crayon.setColor(blue2);
+					}
+					if (game.getTime() % 50 >= 46 && game.getTime() % 50 <= 47) {
+						crayon.setColor(blue3);
+					}
 					crayon.fillRect(decox, decoy, decoSize, decoSize);
 
 					// Deuxieme carre plus petit qui recouvre le premier
@@ -115,9 +140,17 @@ public class PacmanPainter implements GamePainter {
 		
 		// Dessin de Pacman
 		crayon.setColor(brown);
+		if (game.getIframes() > 0) {
+			crayon.setColor(Color.red);
+		}
 		crayon.fillOval(pacman.getX() + 1, pacman.getY() + 1, 18, 18);
 		crayon.setColor(Color.orange);
+		if (game.getFlyTime() > 0 && game.getTime() % 8 < 4) { // Vol = alterne orange/jaune
+			crayon.setColor(Color.yellow);
+		}
 		crayon.fillOval(pacman.getX() + 3, pacman.getY() + 3, 14, 14);
+		
+		
 		
 		// Dessin des fantomes
 		for (int i=0; i<4; i++) {
@@ -125,20 +158,27 @@ public class PacmanPainter implements GamePainter {
 				// Corps
 				if (i==0) {
 					crayon.setColor(Color.red);
-					crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
 				}
 				if (i==1) {
 					crayon.setColor(Color.magenta);
-					crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
 				}
 				if (i==2) {
 					crayon.setColor(Color.blue);
-					crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
 				}
 				if (i==3) {
 					crayon.setColor(Color.green);
-					crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
 				}
+				if (ghosts[i].getExtraSlowness() > 10) {
+					if (game.getTime() % 20 < 10) {
+						crayon.setColor(Color.black);
+					}
+					else {
+						crayon.setColor(Color.darkGray);
+					}
+				}
+				
+				crayon.fillOval(ghosts[i].getX() + 3, ghosts[i].getY() + 4, 14, 14);
+				
 				// Ecart pattes
 				crayon.setColor(Color.white);
 				crayon.fillOval(ghosts[i].getX() + 6, ghosts[i].getY() + 12, 8, 8);
@@ -155,6 +195,12 @@ public class PacmanPainter implements GamePainter {
 		crayon.setFont(new Font("SansSerif", Font.PLAIN, 14));
 		crayon.drawString(this.labyrinth.getName(), 0, 15);
 		crayon.setFont(new Font("Monospaced", Font.BOLD, 20));
+		if (game.getScore() >= 50000) {
+			crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+			if (game.getTime() % 16 < 8) {
+				crayon.setColor(Color.yellow);
+			}
+		}
 		crayon.drawString(String.valueOf(game.getScore()), 5, labyrinth.getHeight() * HEIGHT);
 		
 		crayon.setColor(Color.green);
@@ -162,7 +208,14 @@ public class PacmanPainter implements GamePainter {
 		crayon.drawString(String.valueOf(game.getLives()), 5, labyrinth.getHeight() * HEIGHT - 20);
 		
 		if (game.getTrap() > 0) {
-			crayon.setColor(Color.red);
+			
+			// Couleur : cycle rouge/orange pour visibilite
+			if (game.getTime() % 7 < 5) {
+				crayon.setColor(Color.red);
+			}
+			else {
+				crayon.setColor(Color.orange);
+			}
 			crayon.setFont(new Font("Monospaced", Font.BOLD, 35));
 			crayon.drawString("E", 5, labyrinth.getHeight() * HEIGHT - 40);
 		}

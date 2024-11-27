@@ -19,17 +19,25 @@ public class Pacman extends Entity {
 		this.displayCoord();
 		System.out.println("Score = " + game.getScore());
 		/* ################# */
+		
+		// Pour chaque direction, on annule le deplacement si Pacman est dans un mur alors qu'il ne vole pas, ou bien dans une case interdite (ID 6).
+		// Cette variable servira a stocker le type de case (mur ID>5 / interdit ID=6 / autre ID<=5)
+		int celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
+		
+		// Si le joueur vole au dessus d'un mur on lui laisse le temps de sortir. Le générateur compte comme un mur.
+		if (game.getFlyTime() == 0 && (celltype > 6 || celltype == 5)) { 
+			game.addFlyTime(2);
+		}
 
 		switch (commande) {
-
 		case LEFT:
 			if (this.getCell()[0] == 0) {
-//				x = (labyrinth.getWidth()) * 20; // Le joueur est a la limite gauche -> TP a droite
 				this.setX(labyrinth.getWidth() * 20); // Le joueur est a la limite gauche -> TP a droite
 			}
 //			x -= 20;
 			this.setX(this.getX() - 20);
-			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
+			celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
+			if ((celltype > 5 && game.getFlyTime() == 0) || (celltype == 6)) {
 //				x += 20;
 				this.setX(this.getX() + 20);
 			}
@@ -42,7 +50,8 @@ public class Pacman extends Entity {
 			}
 //			x += 20;
 			this.setX(this.getX() + 20);
-			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
+			celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
+			if ((celltype > 5 && game.getFlyTime() == 0) || (celltype == 6)) {
 //				x -= 20;
 				this.setX(this.getX() - 20);
 			}
@@ -50,12 +59,12 @@ public class Pacman extends Entity {
 
 		case UP:
 			if (this.getCell()[1] == 0) {
-//				y = (labyrinth.getHeight()) * 20; // Le joueur est a la limite haute -> TP en bas
 				this.setY(labyrinth.getHeight() * 20); // Le joueur est a la limite haute -> TP en bas
 			}
 //			y -= 20;
 			this.setY(getY() - 20);
-			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
+			celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
+			if ((celltype > 5 && game.getFlyTime() == 0) || (celltype == 6)) {
 //				y += 20;
 				this.setY(getY() + 20);
 			}
@@ -63,12 +72,12 @@ public class Pacman extends Entity {
 
 		case DOWN:
 			if (this.getCell()[1] == labyrinth.getHeight() - 1) {
-//				y = -20; // Le joueur est a la limite basse -> TP en haut
 				this.setY(-20); // Le joueur est a la limite basse -> TP en haut
 			}
 //			y += 20;
 			this.setY(getY() + 20);
-			if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 5) {
+			celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
+			if ((celltype > 5 && game.getFlyTime() == 0) || (celltype == 6)) {
 //				y -= 20;
 				this.setY(getY() - 20);
 			}
@@ -81,6 +90,7 @@ public class Pacman extends Entity {
 			game.addScore(game.getValGomme());
 			labyrinth.setCellType(this.getCell()[1], this.getCell()[0], 0);
 		}
+		
 		
 		
 		// ##### Gestion du menu #####
@@ -125,8 +135,13 @@ public class Pacman extends Entity {
 			int px = posPacman[0];
 			int py = posPacman[1];
 
-			if (labyrinth.getCellType(py,px) == 2) { // la sortie des fantomes est pas au meme endroit selon les maps
-				game.taketrap();
+			if (labyrinth.getCellType(py, px) == 2) {
+				game.gainTrap();
+				labyrinth.setCellType(py, px, 0);
+			}
+			
+			if (labyrinth.getCellType(py, px) == 3) {
+				game.addFlyTime(25);
 				labyrinth.setCellType(py, px, 0);
 			}
 		}
@@ -135,9 +150,11 @@ public class Pacman extends Entity {
 		int[] posPacman = this.getCell();
 		int xtrap = posPacman[0];
 		int ytrap = posPacman[1];
-
-		labyrinth.setCellType(ytrap, xtrap, -2);
-		game.posetrap();
+		
+		if (labyrinth.getCellType(ytrap, xtrap) != -2) {
+			labyrinth.setCellType(ytrap, xtrap, -2);
+			game.useTrap();
+		}
 	}
 
 }

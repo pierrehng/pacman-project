@@ -59,16 +59,16 @@ public class Ghost extends Entity {
 
 			
 			// Cas bord de carte ou mur = direction illegale
-			if (labyrinth.getCellType(gy,gx+1) > 6 || gx+1>=24) {
+			if (labyrinth.getCellType(gy,gx+1) > 7 || gx+1>=24) {
 				illegalDir[1] = "RIGHT";
 			}
-			if (labyrinth.getCellType(gy+1,gx) > 6 || gy+1>=23) {
+			if (labyrinth.getCellType(gy+1,gx) > 7 || gy+1>=23) {
 				illegalDir[2] = "DOWN";
 			}
-			if (labyrinth.getCellType(gy,gx-1) > 6 || gx-1<=0) {
+			if (labyrinth.getCellType(gy,gx-1) > 7 || gx-1<=0) {
 				illegalDir[3] = "LEFT";
 			}
-			if (labyrinth.getCellType(gy-1,gx) > 6 || gy-1<=0) {
+			if (labyrinth.getCellType(gy-1,gx) > 7 || gy-1<=0) {
 				illegalDir[4] = "UP";
 			}
 
@@ -120,7 +120,7 @@ public class Ghost extends Entity {
 			int erreur = 0;
 
 			// Erreur desactivee si les fantomes doivent sortir du spawner
-			if (game.getTime() > 50 && game.getTime() < 70) { // Les fantomes doivent sortir du spawner
+			if (game.getTime() > 30 && game.getTime() < 60) { // Les fantomes doivent sortir du spawner
 																// ////////////////////////////////////////////////
 				prio[0] = "UP";
 				illegalDir[2] = "DOWN";
@@ -183,7 +183,7 @@ public class Ghost extends Entity {
 				}
 				// x -= 20;
 				this.setX(this.getX() - 20);
-				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 6) {
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
 	//				x += 20;
 					this.setX(this.getX() + 20);
 				}
@@ -196,7 +196,7 @@ public class Ghost extends Entity {
 				}
 				// x += 20;
 				this.setX(this.getX() + 20);
-				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 6) {
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
 	//				x -= 20;
 					this.setX(this.getX() - 20);
 				}
@@ -210,7 +210,7 @@ public class Ghost extends Entity {
 				}
 				// y -= 20;
 				this.setY(getY() - 20);
-				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 6) {
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
 	//				y += 20;
 					this.setY(getY() + 20);
 				}
@@ -224,7 +224,7 @@ public class Ghost extends Entity {
 				// y += 20;
 				this.setY(getY() + 20);
 
-				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 6) {
+				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
 	//				y -= 20;
 					this.setY(getY() - 20);
 				}
@@ -245,10 +245,10 @@ public class Ghost extends Entity {
 
 	public void setExtraSlowness(int extraSlownessValue) {
 		this.extraSlowness = extraSlownessValue;
-		// pas encore implémenté ?
-		// faire si pacman passe sur une case précise commune à toute les maps les
-		// fantomes sont ralentis
-		// pendant x frames ?
+	}
+	
+	public int getExtraSlowness() {
+		return this.extraSlowness;
 	}
 
 	public void verifCollision(PacmanGame game, Pacman pacman) {

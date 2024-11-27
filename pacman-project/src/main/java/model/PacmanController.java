@@ -89,7 +89,6 @@ public class PacmanController implements GameController {
  			game.startMenu();
  			System.out.println("*******************************");
  			break;
-			
 		}
 
 	}

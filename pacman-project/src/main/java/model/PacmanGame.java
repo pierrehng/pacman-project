@@ -115,7 +115,7 @@ public class PacmanGame implements Game {
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 7); // Franchissable par fantomes seulement
 			}
-			else if (this.time == 70 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
+			else if (this.time == 100 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
 			}
@@ -258,8 +258,6 @@ public class PacmanGame implements Game {
 	public void addFlyTime(int extraflytime) { 
 		this.flytime += extraflytime; 
 	}
-	 
-	
 
 	/**
 	 * verifier si le jeu est fini
@@ -278,7 +276,7 @@ public class PacmanGame implements Game {
 		}
 		this.score = 0;
 		this.pauseTime = 25; // Temps d'affichage de l'ecran de defaite = pause
-		this.lives = 1;
+		this.lives = 2;
 		this.valGomme = 30; // Bonus de série de victoires
 		painter.drawLoseScreen(); // On affiche l'ecran de victoire
 		this.startMenu(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)

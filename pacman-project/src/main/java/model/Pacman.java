@@ -99,7 +99,7 @@ public class Pacman extends Entity {
 			if (this.getCell()[0] == 3 && this.getCell()[1] == 9) {
 				game.startMap(); // Choix et affichage de la carte pour commencer la partie
 			}
-			if (this.getCell()[0] == 22 && this.getCell()[1] == 15) {
+			if (this.getCell()[0] == 21 && this.getCell()[1] == 14) {
 				// rajouter une image qui présente les commandes du jeu 
 				// faire un bouton retour menu 'M'
 				
@@ -141,7 +141,7 @@ public class Pacman extends Entity {
 			}
 			
 			if (labyrinth.getCellType(py, px) == 3) {
-				game.addFlyTime(25);
+				game.addFlyTime(Math.max(40 - Math.round(game.getScore()/2500), 5));
 				labyrinth.setCellType(py, px, 0);
 			}
 		}

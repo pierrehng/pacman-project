@@ -6,7 +6,7 @@ import java.util.Random;
 public class Ghost extends Entity {
 
 	private Boolean show;
-	private int skill; // proba qu'il se trompe de chemin
+	private int skill; // Inversement proportionnel a la probabilite qu'il se trompe de chemin
 	private int extraSlowness;
 
 	public Ghost(int x0, int y0, Boolean show, int skill) {
@@ -19,8 +19,7 @@ public class Ghost extends Entity {
 	private String commandeGhost = "IDLE";
 
 	// Fonction auxiliaire pour le choix de la commmande du fantome
-	// Determine si un String appartient a un String[]
-
+	// Determine si un String appartient ou non a un String[]
 	private Boolean contient(String[] tab, String str) {
 		for (int i = 0; i < tab.length; i++) {
 			if (tab[i] == str) {
@@ -56,8 +55,6 @@ public class Ghost extends Entity {
 				illegalDir[0] = "IDLE";
 			}
 
-
-			
 			// Cas bord de carte ou mur = direction illegale
 			if (labyrinth.getCellType(gy,gx+1) > 7 || gx+1>=24) {
 				illegalDir[1] = "RIGHT";
@@ -73,7 +70,6 @@ public class Ghost extends Entity {
 			}
 
 			// On cherche ensuite à se rapprocher de Pacman
-
 			Pacman pacman = game.getPacman();
 			int[] posPacman = pacman.getCell();
 			int px = posPacman[0];
@@ -132,7 +128,7 @@ public class Ghost extends Entity {
 																								// moins les fantomes
 																								// sont precis (cela
 																								// depend aussi de leur
-																								// precision)
+																								// skill)
 			}
 
 			// Si erreur : on privilégie une direction qui éloigne de Pacman
@@ -235,6 +231,7 @@ public class Ghost extends Entity {
 		}
 	}
 
+	// Fantome visible ?
 	public void setShow(Boolean show) {
 		this.show = show;
 	}
@@ -243,6 +240,7 @@ public class Ghost extends Entity {
 		return this.show;
 	}
 
+	// Pour reduire vitesse du fantome
 	public void setExtraSlowness(int extraSlownessValue) {
 		this.extraSlowness = extraSlownessValue;
 	}
@@ -251,6 +249,7 @@ public class Ghost extends Entity {
 		return this.extraSlowness;
 	}
 
+	// Fantome au contact de Pacman ?
 	public void verifCollision(PacmanGame game, Pacman pacman) {
 		if (this.getShow() == true) {
 			int[] posGhost = this.getCell();
@@ -272,6 +271,7 @@ public class Ghost extends Entity {
 		}
 	}
 	
+	// Fantome au contact d'un piege ?
 	public void verifTrap(PacmanGame game, Labyrinth labyrinth) {
 		int[] posGhost = this.getCell();
 		int gx = posGhost[0];

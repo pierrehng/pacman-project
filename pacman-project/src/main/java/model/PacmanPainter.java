@@ -53,7 +53,8 @@ public class PacmanPainter implements GamePainter {
 	public void draw(BufferedImage im) {
 
 		Graphics2D crayon = (Graphics2D) im.getGraphics();
-
+		
+		// Couleurs personnalisees
 		Color darkb1 = new Color(0, 23, 50);
 		Color darkb2 = new Color(0, 23, 80);
 		Color blue2 = new Color(30, 150, 180);
@@ -101,7 +102,7 @@ public class PacmanPainter implements GamePainter {
 
 				if (this.labyrinth.getCellType(l, c) > 7) { // mur
 
-					if ((c + l) % 2 == 0) {
+					if ((c + l) % 2 == 0) { // Permet le motif en damier
 						crayon.setColor(darkb1);
 						crayon.fillRect(c * WIDTH, l * HEIGHT, WIDTH, HEIGHT); // Décalage n°c * L, n°l * H, taille de
 																				// cellule L * H
@@ -127,7 +128,7 @@ public class PacmanPainter implements GamePainter {
 					}
 					crayon.fillRect(decox, decoy, decoSize, decoSize);
 
-					// Deuxieme carre plus petit qui recouvre le premier
+					// Deuxieme carre plus petit qui recouvre le premier -> forme de L
 					decoSize = WIDTH / 5;
 					decox = c * WIDTH + 2 * WIDTH / 5;
 					decoy = l * HEIGHT + 2 * HEIGHT / 5;
@@ -141,6 +142,8 @@ public class PacmanPainter implements GamePainter {
 		// Dessin de Pacman
 		
 		if (game.getFlyTime() > 0) { // Skin fantome
+			
+			// Couleur bordure : alterne orange/jaune, rouge si invincible
 			crayon.setColor(Color.orange);
 			if (game.getTime() % 10 < 5) {
 				crayon.setColor(Color.yellow);
@@ -148,9 +151,9 @@ public class PacmanPainter implements GamePainter {
 			if (game.getIframes() > 0) {
 				crayon.setColor(Color.red);
 			}
-			crayon.fillOval(pacman.getX() + 1, pacman.getY() + 1, 18, 18);
+			crayon.fillOval(pacman.getX() + 1, pacman.getY() + 1, 18, 18); // Bordure
 			crayon.setColor(brown);
-			crayon.fillOval(pacman.getX() + 3, pacman.getY() + 3, 14, 14);
+			crayon.fillOval(pacman.getX() + 3, pacman.getY() + 3, 14, 14); // Corps
 			
 			// Ecart pattes
 			crayon.setColor(Color.orange);
@@ -166,8 +169,9 @@ public class PacmanPainter implements GamePainter {
 			crayon.fillOval(pacman.getX() + 11, pacman.getY() + 6, 3, 3);
 		}
 		
-		else {
-			crayon.setColor(brown);
+		else { // Skin par defaut
+			// Couleur corps - rouge si invincible, brun sinon
+			crayon.setColor(brown); 
 			if (game.getIframes() > 0) {
 				crayon.setColor(Color.red);
 			}
@@ -176,14 +180,10 @@ public class PacmanPainter implements GamePainter {
 			crayon.fillOval(pacman.getX() + 3, pacman.getY() + 3, 14, 14);
 		}
 		
-		
-		
-		
-		
 		// Dessin des fantomes
 		for (int i=0; i<4; i++) {
 			if (ghosts[i].getShow() == true) {
-				// Corps
+				// Corps, couleur propre a chaque fantome
 				if (i==0) {
 					crayon.setColor(Color.red);
 				}
@@ -196,6 +196,8 @@ public class PacmanPainter implements GamePainter {
 				if (i==3) {
 					crayon.setColor(Color.green);
 				}
+				
+				// Fantome ralenti par piege
 				if (ghosts[i].getExtraSlowness() > 10) {
 					if (game.getTime() % 20 < 10) {
 						crayon.setColor(Color.black);
@@ -219,9 +221,12 @@ public class PacmanPainter implements GamePainter {
 			}
 		}
 		
+		// Affichage du nom de la carte
 		crayon.setColor(Color.orange);
 		crayon.setFont(new Font("SansSerif", Font.PLAIN, 14));
 		crayon.drawString(this.labyrinth.getName(), 0, 15);
+		
+		// Affichage du score
 		crayon.setFont(new Font("Monospaced", Font.BOLD, 20));
 		if (game.getScore() >= 50000) {
 			crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
@@ -231,12 +236,13 @@ public class PacmanPainter implements GamePainter {
 		}
 		crayon.drawString(String.valueOf(game.getScore()), 5, labyrinth.getHeight() * HEIGHT);
 		
+		// Affichage du nb de vies
 		crayon.setColor(Color.green);
 		crayon.setFont(new Font("Monospaced", Font.BOLD, 20));
 		crayon.drawString(String.valueOf(game.getLives()), 5, labyrinth.getHeight() * HEIGHT - 20);
 		
+		// Affichage piege disponible ("E")
 		if (game.getTrap() > 0) {
-			
 			// Couleur : cycle rouge/orange pour visibilite
 			if (game.getTime() % 7 < 5) {
 				crayon.setColor(Color.red);
@@ -294,26 +300,31 @@ public class PacmanPainter implements GamePainter {
 		}
 	}
 
+	// Largeur d'une case (pixels)
 	@Override
 	public int getWidth() {
 		return WIDTH;
 	}
 
+	// Hauteur d'une case (pixels)
 	@Override
 	public int getHeight() {
 		return HEIGHT;
 	}
 	
+	// Indique le labyrinthe a afficher
 	public void setLabyrinth(Labyrinth newLabyrinth) {
 		this.labyrinth = newLabyrinth;
 	}
 	
+	// Afficher ecran victoire
 	public void drawWinScreen() {
-		this.winScreenTime = 25; // On affiche l'ecran de victoire sur 15 tours.
+		this.winScreenTime = 25; // Duree de l'affichage
 	}
 	
+	// Afficher ecran defaite
 	public void drawLoseScreen() {
-		this.loseScreenTime = 25;
+		this.loseScreenTime = 25; // Duree de l'affichage
 	}
 
 }

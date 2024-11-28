@@ -29,6 +29,7 @@ public class Pacman extends Entity {
 			game.addFlyTime(2);
 		}
 
+		// Deplacement :
 		switch (commande) {
 		case LEFT:
 			if (this.getCell()[0] == 0) {
@@ -86,7 +87,7 @@ public class Pacman extends Entity {
 			break;
 		}
 
-		if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) == 1) { // Le joueur ramasse une gomme
+		if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) == 1) { // Le joueur ramasse une gomme apres deplacement
 			game.addScore(game.getValGomme());
 			labyrinth.setCellType(this.getCell()[1], this.getCell()[0], 0);
 		}
@@ -115,21 +116,8 @@ public class Pacman extends Entity {
 			game.win();
 		}
 	}
-	
-	// on peut aussi faire :
-		// si le perso passe sur une case commune au maps, il récupère un trap
-		// qu'il peut déposer et le premier fantome qui passe est immobilisé pendant x
-		// frames
-		// si trop compliqué faire que le trap reste
-		// rajouter un int trap dans pacman set à O et rajouter dans evolve un if sur la
-		// position où recup
-		// le trap qui change le int à 1 (pas oublié de rajouter les frames pour pas
-		// qu'il en prenne plusieurs d'un coup)
-		// poser le trap ?
-		// nouvelle touche dans controller : E
-		// créer une icone
-		// et faire la réaction du fantome et faire disparaitre le fantome
 
+	// Verification contact avec piege/echelle
 	public void recupBonus(PacmanGame game, Labyrinth labyrinth) {
 		int[] posPacman = this.getCell();
 			int px = posPacman[0];
@@ -146,6 +134,7 @@ public class Pacman extends Entity {
 			}
 		}
 
+	// Pose un piege sur la case actuelle si ce n'est pas deja fait
 	public void poserTrap(PacmanGame game, Labyrinth labyrinth) {
 		int[] posPacman = this.getCell();
 		int xtrap = posPacman[0];

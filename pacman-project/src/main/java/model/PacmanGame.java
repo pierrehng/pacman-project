@@ -168,7 +168,7 @@ public class PacmanGame implements Game {
 		this.time = 0;
 		
 		painter.setLabyrinth(this.labyrinth);
-		for (int i=0; i<4; i++) { // On cache les fantomes
+		for (int i=0; i<4; i++) { // On desactive les fantomes
 			ghosts[i].setShow(false);
 		}
 		
@@ -191,6 +191,7 @@ public class PacmanGame implements Game {
 		this.startMap(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
 	}
 	
+	// Getters pour recuperer divers elements de jeu
 	public Pacman getPacman() {
         return pacman; 
     }
@@ -199,6 +200,11 @@ public class PacmanGame implements Game {
         return labyrinth; 
     }
 	
+	public PacmanPainter getPainter() {
+		return this.painter;
+	}
+	
+	// Score actuel
 	public int getScore() {
 		return this.score;
 	}
@@ -211,18 +217,17 @@ public class PacmanGame implements Game {
 		this.score += scoreBonus;
 	}
 	
+	// Temps ecoule actuel
 	public int getTime() {
 		return this.time;
 	}
 	
+	// Gain de score apres ramassage gomme, augmente apres chaque niveau termine
 	public int getValGomme() {
 		return this.valGomme;
 	}
 	
-	public PacmanPainter getPainter() {
-		return this.painter;
-	}
-	
+	// Nombre de contacts fantomes autorises avant fin de partie
 	public int getLives() {
 		return this.lives;
 	}
@@ -231,6 +236,7 @@ public class PacmanGame implements Game {
 		this.lives -= 1;
 	}
 	
+	// Frames d'invincibilite = contact avec les fantomes sans incidence tant que iframes >0
 	public int getIframes() {
 		return this.iframes;
 	}
@@ -239,6 +245,7 @@ public class PacmanGame implements Game {
 		this.iframes = newIFrames;
 	}
 
+	// Compteur de pouvoirs piege disponibles
 	public void gainTrap() { 
 		this.trap += 1; 
 	}
@@ -251,6 +258,7 @@ public class PacmanGame implements Game {
 		return this.trap; 
 	}
 	
+	// Compteur de duree de pouvoir echelle = vol au dessus des murs
 	public int getFlyTime() { 
 		return this.flytime; 
 	}
@@ -281,11 +289,5 @@ public class PacmanGame implements Game {
 		painter.drawLoseScreen(); // On affiche l'ecran de victoire
 		this.startMenu(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
 		this.trap = 0;
-	}
-	
-	public void returnMenu() {
-		
-	}
-		
-	
+	}	
 }

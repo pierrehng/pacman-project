@@ -226,7 +226,7 @@ public class Labyrinth {
 		return map.length;
 	}
 
-	public int getCellType(int l, int c) {
+	public int getCellType(int l, int c) { // Renvoie l'identifiant de la case en position [l][c]
 		return map[l][c];
 	}
 
@@ -234,22 +234,22 @@ public class Labyrinth {
 		map[l][c] = newValue;
 	}
 
-	public String getName() {
+	public String getName() { // Renvoie le nom de la carte
 		return name;
 	}
 	
-	public int getGoal() {
+	public int getGoal() { // Renvoie le score de passage au niveau suivant
 		return goal;
 	}
 	
-	public int[] getSpawnerCell() {
+	public int[] getSpawnerCell() { // Renvoie la position du generateur au format [ligne, colonne]
 		
 		int x = -1;
 		int y = -1;
 		
 		for (int l = 0; l < this.getHeight(); l++) {
 			for (int c = 0; c < this.getWidth(); c++) {
-				if (this.getCellType(l, c) == 5) { // generateur trouve
+				if (this.getCellType(l, c) == 5) { // Generateur trouve
 					x = c;
 					y = l;
 				}

@@ -271,6 +271,7 @@ public class Ghost extends Entity {
 		}
 	}
 	
+	
 	// Fantome au contact d'un piege ?
 	public void verifTrap(PacmanGame game, Labyrinth labyrinth) {
 		int[] posGhost = this.getCell();

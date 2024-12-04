@@ -290,7 +290,6 @@ public class Labyrinth {
 				this.name = "Debug";
 				this.goal = 50;
 		}
-		
 	}
 
 	public int getWidth() { // Renvoie la largeur du labyrinthe

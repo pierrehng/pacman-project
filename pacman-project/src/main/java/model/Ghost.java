@@ -277,7 +277,7 @@ public class Ghost extends Entity {
 		int gx = posGhost[0];
 		int gy = posGhost[1];
 		if (labyrinth.getCellType(gy, gx) == -2){
-			this.setExtraSlowness(20);
+			this.setExtraSlowness(12);
 			labyrinth.setCellType(gy, gx, 0);
 		}
 	}

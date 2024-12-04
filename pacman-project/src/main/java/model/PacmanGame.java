@@ -290,4 +290,15 @@ public class PacmanGame implements Game {
 		this.startMenu(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
 		this.trap = 0;
 	}	
+	public void returnMenu() {
+		for (int i=0; i<4; i++) { // On cache les fantomes
+			ghosts[i].setShow(false);
+		}
+		this.score = 0;
+		this.lives = 1;
+		this.trap = 0;
+		this.startMenu(); 
+		
+		
+	}
 }

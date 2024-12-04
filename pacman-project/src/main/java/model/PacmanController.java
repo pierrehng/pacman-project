@@ -86,8 +86,7 @@ public class PacmanController implements GameController {
 		// Touche pour retourner au menu
  		case 'm':
  		case 'M':
- 			game.startMenu();
- 			System.out.println("*******************************");
+ 			game.returnMenu();
  			break;
 		}
 

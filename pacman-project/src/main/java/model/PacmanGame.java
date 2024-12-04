@@ -22,6 +22,7 @@ public class PacmanGame implements Game {
     private PacmanController controller;
     private PacmanPainter painter;
     private int score;
+    private int final_score;
     private int valGomme;
     private int time;
     private int pauseTime;
@@ -33,7 +34,6 @@ public class PacmanGame implements Game {
 	
 	/**
 	 * Constructeur avec fichier source pour le help
-	 * 
 	 */
 	public PacmanGame(String source) {
 		
@@ -52,6 +52,7 @@ public class PacmanGame implements Game {
         this.time = 0;
         this.pauseTime = 0;
         this.score = 0;
+        this.final_score = 0;
         this.valGomme = 30;
         this.inLevel = false;
         this.lives = 2;
@@ -167,6 +168,7 @@ public class PacmanGame implements Game {
 		this.inLevel = false;
 		this.time = 0;
 		
+		
 		painter.setLabyrinth(this.labyrinth);
 		for (int i=0; i<4; i++) { // On desactive les fantomes
 			ghosts[i].setShow(false);
@@ -215,6 +217,10 @@ public class PacmanGame implements Game {
 	
 	public void addScore(int scoreBonus) {
 		this.score += scoreBonus;
+	}
+	
+	public int getFinalScore() {
+		return this.final_score;
 	}
 	
 	// Temps ecoule actuel
@@ -282,9 +288,10 @@ public class PacmanGame implements Game {
 		for (int i=0; i<4; i++) { // On cache les fantomes
 			ghosts[i].setShow(false);
 		}
-		this.score = 0;
 		this.pauseTime = 25; // Temps d'affichage de l'ecran de defaite = pause
 		this.lives = 2;
+		this.final_score = this.score;
+		this.score = 0;
 		this.valGomme = 30; // Bonus de série de victoires
 		painter.drawLoseScreen(); // On affiche l'ecran de victoire
 		this.startMenu(); // Et on lance un nouveau niveau (remplacer par this.startMenu si on décide de faire un retour au menu)
@@ -294,11 +301,8 @@ public class PacmanGame implements Game {
 		for (int i=0; i<4; i++) { // On cache les fantomes
 			ghosts[i].setShow(false);
 		}
-		this.score = 0;
 		this.lives = 1;
 		this.trap = 0;
 		this.startMenu(); 
-		
-		
 	}
 }

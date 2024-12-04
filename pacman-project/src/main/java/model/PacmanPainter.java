@@ -291,11 +291,14 @@ public class PacmanPainter implements GamePainter {
 			
 			crayon.setColor(Color.orange);
 			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
-			crayon.drawString("Défaite !", 40, 180);
+			crayon.drawString("GAME OVER", 20, 180);
 			crayon.setFont(new Font("Monospaced", Font.PLAIN, 20));
 			crayon.drawString("Retour au menu...", 145, 300);
 			crayon.setFont(new Font("Monospaced", Font.BOLD, 80));
 			crayon.drawString(String.valueOf(this.loseScreenTime / 9 + 1), 215, 375);
+			crayon.setFont(new Font("Monospaced", Font.PLAIN, 25));
+			crayon.drawString("Score:", 10, 460);
+			crayon.drawString(String.valueOf(game.getFinalScore()), 120, 460);
 			this.loseScreenTime = this.loseScreenTime - 1;
 		}
 	}

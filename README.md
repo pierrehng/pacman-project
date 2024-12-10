@@ -83,7 +83,7 @@ Un piège posé n'a aucun effet lorsque vous marchez dessus.
 En revanche, lorsqu'un fantôme entre en contact avec un piège, ce dernier se déclenche et le fantôme est ralenti pour toute la durée du niveau.
 
 #### 5. Echelle
-Ramasser cet objet vous permet de traverser les murs pendant quelques secondes. Un changement visuel vous indiquera à quel moment vous ramassez l'échelle et à quel moment vous la perdez.
+Ramasser cet objet vous permet de traverser les murs pendant quelques secondes. Pac-Man changera d'apparence pour vous indiquer à quel moment vous ramassez l'échelle et à quel moment vous la perdez.
 
 #### 6. Fantômes 
 Evitez les fantômes à tout prix. Vous perdez une vie lorsque vous entrez en contact avec.

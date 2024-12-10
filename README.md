@@ -40,7 +40,13 @@ Lorsque vous gagnez la partie, vous passez au niveau suivant. Vous gagnerez alor
 
 Le premier écran affiché à l'ouverture est le menu principal. Voici comment il fonctionne :
 
-![Menu principal](readme_files/guide_menu.png)
+![Description du menu principal](readme_files/guide_menu.png)
+
+### 2. Partie en cours
+
+Voici maintenant tous les éléments à connaître sur le jeu en lui-même :
+
+![Description d'une partie](readme_files/guide_game.png)
 
 ## Crédits
 

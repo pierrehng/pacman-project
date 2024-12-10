@@ -42,11 +42,72 @@ Le premier écran affiché à l'ouverture est le menu principal. Voici comment i
 
 ![Description du menu principal](readme_files/guide_menu.png)
 
+La numérotation suivante correspond aux épingles placées sur les images :
+
+#### 1. Position du joueur 
+Vous êtes ici. Vous pouvez vous déplacer avec les touches ZQSD.
+
+#### 2. Jeton "Nouvelle partie"
+A l'aide des touches ZQSD, rendez vous sur cette case pour démarrer une partie. Le détail du fonctionnement d'une partie se trouve dans la section suivante "2. Partie en cours".
+
+#### 3. Jeton "Commandes"
+A l'aide des touches ZQSD, rendez vous sur cette case pour voir quelles touches vous pourrez utiliser leur partie et leur utilité.
+
+#### 4. Jeton "Quitter"
+A l'aide des touches ZQSD, rendez vous sur cette case pour fermer la fenêtre. Vous pouvez aussi utiliser la croix dans son coin supérieur droit.
+
+#### 5. Nombre de vies
+Votre compteur de vies, qui vous sera utile une fois la partie démarrée, se trouvera toujours à cet emplacement.
+
+#### 6. Score
+Votre score, qui augmentera une fois la partie démarrée, se trouvera toujours à cet emplacement.
+
 ### 2. Partie en cours
 
 Voici maintenant tous les éléments à connaître sur le jeu en lui-même :
 
 ![Description d'une partie](readme_files/guide_game.png)
+
+#### 1. Position du joueur 
+Vous êtes ici. Vous pouvez vous déplacer avec les touches ZQSD. Vous devez éviter les fantômes et ramasser les différents collectibles.
+
+#### 2. Carte 
+Ce texte vous indique sur quelle carte vous jouez.
+
+#### 3. Pac-gomme
+Chaque Pac-gomme vous rapporte des points. Lorsque vous les avez toutes ramassées, vous passez au niveau suivant.
+
+#### 4. Piège
+Ramassez cet objet puis appuyez sur la touche E pour le poser. Il apparaîtra alors sur la piste et prendra une couleur rouge.
+Un piège posé n'a aucun effet lorsque vous marchez dessus.
+En revanche, lorsqu'un fantôme entre en contact avec un piège, ce dernier se déclenche et le fantôme est ralenti pour toute la durée du niveau.
+
+#### 5. Echelle
+Ramasser cet objet vous permet de traverser les murs pendant quelques secondes. Un changement visuel vous indiquera à quel moment vous ramassez l'échelle et à quel moment vous la perdez.
+
+#### 6. Fantômes 
+Evitez les fantômes à tout prix. Vous perdez une vie lorsque vous entrez en contact avec.
+Vous disposez d'un bouclier temporaire après avoir été touché pour ne pas perdre de vies supplémentaires de façon injuste.
+Lorsque votre compteur de vies est à 0, la partie s'arrête et vous retournez au menu.
+
+#### 7. Générateur
+Les fantômes sortent du générateur pour vous chasser en début de partie. Vous ne pouvez pas y entrer, même quand la porte est ouverte. Vous ne pouvez pas non plus atterrir dans le générateur grâce à l'échelle.
+
+#### 8. Piège disponible
+Cet indicateur vous fait savoir que vous pouvez à tout moment appuyer sur E pour placer un piège sur la piste.
+Notez que vous conservez vos pièges
+
+#### 9. Nombre de vies
+Le nombre de vies qu'il vous reste sera toujours affiché à cet emplacement.
+Vous perdez une vie à chaque contact (sans bouclier) avec un fantôme.
+Lorsque votre compteur de vies est à 0, la partie s'arrête et vous retournez au menu.
+
+#### 10. Score
+Le score de la partie en cours sera toujours affiché à cet emplacement.
+Il retombe à 0 lorsque vous perdez ou quand vous utilisez la touche M pour revenir au menu principal.
+
+#### 11. Extrémité accessible
+Lorsqu'une extrémité de la carte est accessible via un chemin, vous pouvez suivre ce chemin et sortir de la carte pour réapparaître de l'autre côté. Par exemple, en sortant par la gauche, vous arriverez tout à droite de la grille, à la même hauteur que quand vous l'avez quittée.
 
 ## Crédits
 

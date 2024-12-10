@@ -34,6 +34,14 @@ Vous gagnez la partie si vous ramassez toutes les gommettes sur un niveau. Chaqu
 Attention, si vous touchez les fantômes, vous pouvez perdre des vies puis la partie !
 Lorsque vous gagnez la partie, vous passez au niveau suivant. Vous gagnerez alors encore plus de points par gommette.
 
+## Captures d'écran détaillées
+
+### 1. Menu
+
+Le premier écran affiché à l'ouverture est le menu principal. Voici comment il fonctionne :
+
+![Menu principal](readme_files/guide_menu.png)
+
 ## Crédits
 
 Auteurs :

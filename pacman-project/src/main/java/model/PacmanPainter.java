@@ -73,7 +73,7 @@ public class PacmanPainter implements GamePainter {
 					}
 					crayon.fillOval(c * WIDTH + 6, l * HEIGHT + 6, 8, 8);
 				}
-				if (this.labyrinth.getCellType(l, c) == 1) { // Gommes
+				if (Math.abs(this.labyrinth.getCellType(l, c)) == 1) { // Gommes
 					crayon.setColor(Color.orange);
 					crayon.fillOval(c * WIDTH + 5, l * HEIGHT + 5, 10, 10);
 					crayon.setColor(Color.yellow);
@@ -268,6 +268,61 @@ public class PacmanPainter implements GamePainter {
 			crayon.drawString("Nouvelle partie", 140, 200);
 			crayon.drawString("Commandes", 200, 300);
 			crayon.drawString("Quitter", 140, 400);
+			
+			if (pacman.getCell()[0] == 21 && pacman.getCell()[1] == 14) { // Affichage commandes si Pacman sur case correspondante
+				
+				crayon.setColor(Color.black);
+				crayon.fillRect(0, 0, 500, 220);
+				crayon.setColor(Color.white);
+				crayon.fillRect(5, 5, 490, 210);
+				
+				crayon.setColor(brown);
+				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+				crayon.drawString("Se deplacer", 40, 80);
+				
+				crayon.setColor(darkb1);
+				crayon.fillRect(240, 60, 25, 25);
+				crayon.fillRect(270, 60, 25, 25);
+				crayon.fillRect(270, 30, 25, 25);
+				crayon.fillRect(300, 60, 25, 25);
+				
+				crayon.fillRect(350, 60, 25, 25);
+				crayon.fillRect(380, 60, 25, 25);
+				crayon.fillRect(380, 30, 25, 25);
+				crayon.fillRect(410, 60, 25, 25);
+				
+				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+				crayon.setColor(Color.cyan);
+				crayon.drawString("Q", 245, 80);
+				crayon.drawString("Z", 275, 50);
+				crayon.drawString("S", 275, 80);
+				crayon.drawString("D", 305, 80);
+				
+				crayon.drawString("<", 355, 80);
+				crayon.drawString("^", 385, 50);
+				crayon.drawString("v", 385, 80);
+				crayon.drawString(">", 415, 80);
+				
+				crayon.setColor(brown);
+				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+				crayon.drawString("Poser un piège disponible", 40, 120);
+				
+				crayon.setColor(darkb1);
+				crayon.fillRect(450, 100, 25, 25);
+				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+				crayon.setColor(Color.cyan);
+				crayon.drawString("E", 455, 120);
+				
+				crayon.setColor(brown);
+				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+				crayon.drawString("Retourner au menu", 40, 160);
+				
+				crayon.setColor(darkb1);
+				crayon.fillRect(450, 140, 25, 25);
+				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+				crayon.setColor(Color.cyan);
+				crayon.drawString("M", 455, 160);
+			}
 		}
 		
 		// ##### Affichage de l'ecran de victoire

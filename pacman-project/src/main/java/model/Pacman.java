@@ -100,13 +100,11 @@ public class Pacman extends Entity {
 			if (this.getCell()[0] == 3 && this.getCell()[1] == 9) {
 				game.startMap(); // Choix et affichage de la carte pour commencer la partie
 			}
-			if (this.getCell()[0] == 21 && this.getCell()[1] == 14) {
-				// rajouter une image qui prÃ©sente les commandes du jeu 
-				// faire un bouton retour menu 'M'
-				
-			}
+			
+			// La gestion de l'affichage des commandes est dans PacmanPainter.java
+			
 			else if (this.getCell()[0] == 3 && this.getCell()[1] == 19) {
-				System.exit(0);
+				System.exit(0); // Fermeture de la fenêtre
 			}
 		}
 		

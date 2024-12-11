@@ -10,7 +10,6 @@ import model.PacmanController;
 import model.PacmanGame;
 
 /**
- * 
  * lancement du moteur avec le jeu
  */
 public class Main {

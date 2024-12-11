@@ -1,5 +1,3 @@
-/* Ceci est un test :D*/
-
 package start;
 
 

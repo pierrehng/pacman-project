@@ -278,7 +278,7 @@ public class PacmanPainter implements GamePainter {
 				
 				crayon.setColor(brown);
 				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
-				crayon.drawString("Se deplacer", 40, 80);
+				crayon.drawString("Se déplacer", 40, 80);
 				
 				crayon.setColor(darkb1);
 				crayon.fillRect(240, 60, 25, 25);

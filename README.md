@@ -98,7 +98,7 @@ Les fantômes sortent du générateur pour vous chasser en début de partie. Vou
 
 #### 8. Piège disponible
 Cet indicateur vous fait savoir que vous pouvez à tout moment appuyer sur E pour placer un piège sur la piste.
-Notez que vous conservez vos pièges
+Notez que vous pouvez conservez vos pièges rammassez précedemment pour un niveau suivant.
 
 #### 9. Nombre de vies
 Le nombre de vies qu'il vous reste sera toujours affiché à cet emplacement.

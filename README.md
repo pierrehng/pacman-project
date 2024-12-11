@@ -22,17 +22,20 @@ java -jar pacman-project-0.0.1-SNAPSHOT.jar
 
 Ce jeu utilise un menu dynamique, ce qui signifie que vous contrôlez Pac-man même dans le menu.
 
-Pour vous déplacer, utilisez les touches ZQSD (resp. Haut, Gauche, Bas, Droite).
-Les différentes options disponibles depuis le menu sont déclenchées en ramassant la gommette qui correspond à l'option souhaitée. 
+Pour vous déplacer, utilisez les touches ZQSD ou les flèches du clavier (resp. Haut, Gauche, Bas, Droite).
+Les différentes options disponibles depuis le menu sont déclenchées en ramassant la gommette positionné au niveau de l'option souhaitée. 
 
 Pour lancer une partie, déplacez-vous sur la gommette jaune à gauche de la case nommée "Nouvelle partie".
+Si vous souhaitez connaitres les différentes commandes, rammassez la gaumette situé au niveau de la case commande.
 Pour quitter le jeu, rendez-vous sur la gommette "Quitter".
+
+Lorsque vous êtes en pleine partie, vous pouvez à tout moment revenir au menu en appuyant sur la touche E. Ce retour menu implique que vous perdez votre partie en cours.
 
 ## But du jeu
 
-Vous gagnez la partie si vous ramassez toutes les gommettes sur un niveau. Chaque gommette fera augmenter votre score.
-Attention, si vous touchez les fantômes, vous pouvez perdre des vies puis la partie !
-Lorsque vous gagnez la partie, vous passez au niveau suivant. Vous gagnerez alors encore plus de points par gommette.
+Vous gagnez la manche si vous ramassez toutes les gommettes sur un niveau. Chaque gommette fera augmenter votre score.
+Attention, si vous touchez les fantômes, vous pouvez perdre des vies puis la partie ! Vous commencez la partie avec 2 vies.
+Lorsque vous gagnez la manche, vous passez au niveau suivant. Vous gagnerez alors encore plus de points par gommette.
 
 ## Captures d'écran détaillées
 
@@ -69,7 +72,7 @@ Voici maintenant tous les éléments à connaître sur le jeu en lui-même :
 ![Description d'une partie](readme_files/guide_game.png)
 
 #### 1. Position du joueur 
-Vous êtes ici. Vous pouvez vous déplacer avec les touches ZQSD. Vous devez éviter les fantômes et ramasser les différents collectibles.
+Vous êtes ici. Vous pouvez vous déplacer avec les touches ZQSD ou les touches directionnelles. Vous devez éviter les fantômes et ramasser les différents collectibles.
 
 #### 2. Carte 
 Ce texte vous indique sur quelle carte vous jouez.

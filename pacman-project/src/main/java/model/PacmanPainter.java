@@ -180,19 +180,19 @@ public class PacmanPainter implements GamePainter {
 		}
 
 		// Dessin des fantomes
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < ghosts.length; i++) {
 			if (ghosts[i].getShow() == true) {
-				// Corps, couleur propre a chaque fantome
-				if (i == 0) {
+				// Corps, couleur propre a chaque fantome multiple de 4
+				if (i % 4 == 0) {
 					crayon.setColor(Color.red);
 				}
-				if (i == 1) {
+				if (i % 4 == 1) {
 					crayon.setColor(Color.magenta);
 				}
-				if (i == 2) {
+				if (i % 4 == 2) {
 					crayon.setColor(Color.blue);
 				}
-				if (i == 3) {
+				if (i % 4 == 3) {
 					crayon.setColor(Color.green);
 				}
 

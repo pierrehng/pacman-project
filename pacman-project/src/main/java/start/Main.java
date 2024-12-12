@@ -14,7 +14,8 @@ public class Main {
 
 	public static void main(String[] args) throws InterruptedException {
 
-		PacmanGame game = new PacmanGame("helpFilePacman.txt");
+		PacmanGame game = new PacmanGame("helpFilePacman.txt"); // avec par défaut 4 fantomes
+
 		Labyrinth labyrinth = new Labyrinth(game, "Menu");
 
 		PacmanController controller = new PacmanController(game);

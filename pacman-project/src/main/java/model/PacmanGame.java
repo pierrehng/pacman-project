@@ -13,8 +13,9 @@ import engine.Game;
 public class PacmanGame implements Game {
 
 	private Pacman pacman;
-	private Ghost[] ghosts;
 	private Labyrinth labyrinth;
+	private Ghost[] ghosts;
+	private int ghostCount;
 
 	private PacmanController controller;
 	private PacmanPainter painter;
@@ -30,18 +31,22 @@ public class PacmanGame implements Game {
 	private int trap;
 
 	/**
-	 * Constructeur avec fichier source pour le help
+	 * Constructeur avec fichier source pour le help et le nombre de ghost
 	 */
-	public PacmanGame(String source) {
+	public PacmanGame(String source, int ghostCount) {
 
 		this.labyrinth = new Labyrinth(this, "Menu");
 
 		this.pacman = new Pacman(20, 20); // position initiale
-		this.ghosts = new Ghost[4]; // création des fantomes
-		this.ghosts[0] = new Ghost(0, 0, false, 0);
-		this.ghosts[1] = new Ghost(0, 0, false, 0);
-		this.ghosts[2] = new Ghost(0, 0, false, 0);
-		this.ghosts[3] = new Ghost(0, 0, false, 0);
+		this.ghostCount = ghostCount;
+		this.ghosts = new Ghost[ghostCount]; // création des fantomes
+		for (int i = 0; i < ghostCount; i++) {
+			this.ghosts[i] = new Ghost(0, 0, false, 0);
+		}
+//		this.ghosts[0] = new Ghost(0, 0, false, 0);
+//		this.ghosts[1] = new Ghost(0, 0, false, 0);
+//		this.ghosts[2] = new Ghost(0, 0, false, 0);
+//		this.ghosts[3] = new Ghost(0, 0, false, 0);
 
 		this.controller = new PacmanController(this);
 		this.painter = new PacmanPainter(this, this.labyrinth, this.pacman, this.ghosts);
@@ -70,6 +75,13 @@ public class PacmanGame implements Game {
 	}
 
 	/**
+	 * Constructeur par defaut avec 4 fantomes
+	 */
+	public PacmanGame(String source) {
+		this(source, 4); 
+	}
+
+	/**
 	 * Fait evoluer le jeu suite a une commande
 	 * 
 	 * @param commande
@@ -92,7 +104,7 @@ public class PacmanGame implements Game {
 			System.out.println("Execute " + commande);
 			pacman.move(this, commande, labyrinth); // Deplacement de Pacman
 			pacman.recupBonus(this, labyrinth);
-			for (int i = 0; i < 4; i++) { // Deplacement des fantomes
+			for (int i = 0; i < ghostCount; i++) { // Deplacement des fantomes
 				ghosts[i].move(this, commande, labyrinth);
 				ghosts[i].verifCollision(this, pacman);
 				ghosts[i].verifTrap(this, labyrinth);
@@ -145,14 +157,14 @@ public class PacmanGame implements Game {
 
 		// Premiere partie plus simple
 		if (this.score <= 1000) {
-			for (int i = 0; i < 4; i++) {
+			for (int i = 0; i < ghostCount; i++) {
 				ghosts[i].setExtraSlowness(1);
 			}
 		}
 
 		// Mode difficile :D
 		if (this.score >= 50000) {
-			for (int i = 0; i < 4; i++) {
+			for (int i = 0; i < ghostCount; i++) {
 				ghosts[i].setExtraSlowness(-1);
 			}
 		}
@@ -165,7 +177,7 @@ public class PacmanGame implements Game {
 		this.time = 0;
 
 		painter.setLabyrinth(this.labyrinth);
-		for (int i = 0; i < 4; i++) { // On desactive les fantomes
+		for (int i = 0; i < ghostCount; i++) { // On desactive les fantomes
 			ghosts[i].setShow(false);
 		}
 
@@ -176,7 +188,7 @@ public class PacmanGame implements Game {
 
 	// Victoire - score requis atteint
 	public void win() {
-		for (int i = 0; i < 4; i++) { // On cache les fantomes
+		for (int i = 0; i < ghostCount; i++) { // On cache les fantomes
 			ghosts[i].setShow(false);
 		}
 
@@ -200,6 +212,10 @@ public class PacmanGame implements Game {
 
 	public PacmanPainter getPainter() {
 		return this.painter;
+	}
+	
+	public int getghostCount() {
+		return this.ghostCount;
 	}
 
 	// Score actuel
@@ -283,7 +299,7 @@ public class PacmanGame implements Game {
 	}
 
 	public void endGame() {
-		for (int i = 0; i < 4; i++) { // On cache les fantomes
+		for (int i = 0; i < ghostCount; i++) { // On cache les fantomes
 			ghosts[i].setShow(false);
 		}
 		this.pauseTime = 25; // Temps d'affichage de l'ecran de defaite = pause
@@ -298,7 +314,7 @@ public class PacmanGame implements Game {
 	}
 
 	public void returnMenu() {
-		for (int i = 0; i < 4; i++) { // On cache les fantomes
+		for (int i = 0; i < ghostCount; i++) { // On cache les fantomes
 			ghosts[i].setShow(false);
 		}
 		this.lives = 2;

@@ -19,7 +19,7 @@ public class PacmanGame implements Game {
 	private Ghost[] ghosts;
     private Labyrinth labyrinth;
     
-    private PacmanController controller;
+    private PacmanController controller;  
     private PacmanPainter painter;
     private int score;
     private int final_score;
@@ -77,7 +77,7 @@ public class PacmanGame implements Game {
 	 * 
 	 * @param commande
 	 */
-	@Override
+	@Override 
 	public void evolve(Cmd commande) {
 		
 		if (pauseTime > 0) {

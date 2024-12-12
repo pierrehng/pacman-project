@@ -88,6 +88,11 @@ public class PacmanController implements GameController {
  		case 'M':
  			game.returnMenu();
  			break;
+ 		case 'b':
+ 		case 'B':
+ 			this.commandeEnCours = Cmd.B;
+ 			System.exit(0);
+ 			break;
 		}
 
 	}

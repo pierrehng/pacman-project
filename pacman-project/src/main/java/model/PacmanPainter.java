@@ -322,6 +322,16 @@ public class PacmanPainter implements GamePainter {
 				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
 				crayon.setColor(Color.cyan);
 				crayon.drawString("M", 455, 160);
+				
+				crayon.setColor(brown);
+				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+				crayon.drawString("Revenir au bureau", 40, 200);
+				
+				crayon.setColor(darkb1);
+				crayon.fillRect(450, 180, 25, 25);
+				crayon.setFont(new Font("Monospaced", Font.BOLD, 24));
+				crayon.setColor(Color.cyan);
+				crayon.drawString("B", 455, 200);
 			}
 		}
 		

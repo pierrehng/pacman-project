@@ -153,16 +153,16 @@ public class PacmanGame implements Game {
 		int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 		for (int i = 0; i < ghosts.length; i++) {
 			if (i % 4 == 0) {
-				ghosts[i] = new Ghost(WIDTH * (coordonnees_gene[0] - 1), HEIGHT * (coordonnees_gene[1]), true, 16);
+				ghosts[i] = new Ghost(WIDTH * (coordonnees_gene[0] - 1), HEIGHT * (coordonnees_gene[1]), true, 16 + i % 4);
 			}
 			if (i % 4 == 1) {
-				ghosts[i] = new Ghost(WIDTH * (coordonnees_gene[0] - 1), HEIGHT * (coordonnees_gene[1] - 1), true, 9);
+				ghosts[i] = new Ghost(WIDTH * (coordonnees_gene[0] - 1), HEIGHT * (coordonnees_gene[1] - 1), true, 9 + i % 4);
 			}
 			if (i % 4 == 2) {
-				ghosts[i] = new Ghost(WIDTH * (coordonnees_gene[0] + 1), HEIGHT * (coordonnees_gene[1]), true, 7);
+				ghosts[i] = new Ghost(WIDTH * (coordonnees_gene[0] + 1), HEIGHT * (coordonnees_gene[1]), true, 7 + i % 4);
 			}
 			if (i % 4 == 3) {
-				ghosts[i] = new Ghost(WIDTH * (coordonnees_gene[0] + 1), HEIGHT * (coordonnees_gene[1] - 1), true, 3);
+				ghosts[i] = new Ghost(WIDTH * (coordonnees_gene[0] + 1), HEIGHT * (coordonnees_gene[1] - 1), true, 3 + i % 4);
 			}
 		}
 //		ghosts[0] = new Ghost(20 * (coordonnees_gene[0] + 1), 20 * (coordonnees_gene[1]), true, 16);

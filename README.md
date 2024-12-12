@@ -6,19 +6,24 @@ Ce jeu est un reboot de Pacman réalisé dans le cadre d'un projet scolaire.
 
 ## Lancement du jeu
 
-Pour ouvrir le jeu, il faut que vous disposiez de Maven sur votre machine.
+Pour ouvrir le jeu, il faut que vous disposiez de Maven sur votre machine. Vous pouvez vérifier la présence de Maven sur votre machine avec la commande mvn -v.
 Ouvrir le terminal et cloner l'url du dépot gitlab du projet.
 
-### 1. Trouver le bon fichier 
-Se placer dans le dossier pacman-project-new\pacman-project\target (qui contient le fichier .jar) avec la commande cd, 
-en fonction de l'emplacement de ce fichier sur votre ordinateur.
+### 1. Compiler et executer dans le terminal 
+Se placer dans le dossier pacman-project\pacman-project en fonction de l'emplacement de ce fichier sur votre ordinateur. 
+Installer le projet avec Maven.
+Lancer le fichier jar suivant pour executer le projet : target/pacman-project-1.0.0.jar
 
-Exemple : cd C:\Users\nomUtilisateur\Downloads\pacman-project-new\pacman-project\target
+Exemple de commande : 
 
-### 2. Exécuter le fichier .jar avec Java
-Exécuter la commande :
-java -jar pacman-project-1.0.0.jar
+mvn -v
+git clone https://gitlab.univ-lorraine.fr/e8450u/pacman-project.git
+cd pacman-project
+cd pacman-project
+mvn clean install
+java -jar target/pacman-project-1.0.0.jar
 
+C'est à vous de jouer !!! 
 
 ## Déplacement
 

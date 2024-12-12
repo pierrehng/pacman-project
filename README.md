@@ -14,14 +14,14 @@ Se placer dans le dossier pacman-project\pacman-project en fonction de l'emplace
 Installer le projet avec Maven.
 Lancer le fichier jar suivant pour executer le projet : target/pacman-project-1.0.0.jar
 
-Exemple de commande : 
+Exemple de commandes : 
 
->mvn -v
->git clone https://gitlab.univ-lorraine.fr/e8450u/pacman-project.git
->cd pacman-project
->cd pacman-project
->mvn clean install
->java -jar target/pacman-project-1.0.0.jar
+- mvn -v
+- git clone https://gitlab.univ-lorraine.fr/e8450u/pacman-project.git
+- cd pacman-project
+- cd pacman-project
+- mvn clean install
+- java -jar target/pacman-project-1.0.0.jar
 
 C'est à vous de jouer !!! 
 

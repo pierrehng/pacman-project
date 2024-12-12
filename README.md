@@ -21,7 +21,7 @@ Exemple de commandes :
 - cd pacman-project
 - cd pacman-project
 - mvn clean install
-- java -jar target/pacman-project-1.0.0.jar
+- java -jar target/pacman-project-1.1.0.jar
 
 C'est à vous de jouer !!! 
 

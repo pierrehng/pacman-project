@@ -1,6 +1,9 @@
 package model;
 
 import engine.Cmd;
+import static model.PacmanPainter.HEIGHT;  // Importation statique de HEIGHT = 20
+import static model.PacmanPainter.WIDTH;  // Importation statique de WIDTH = 20
+
 
 public class Pacman extends Entity {
 
@@ -10,13 +13,12 @@ public class Pacman extends Entity {
 
 	@Override
 	public void move(PacmanGame game, Cmd commande, Labyrinth labyrinth) {
-
+		
 		/* ### Affichage console ### */
-		System.out.print("Coord Pacman : ");
-		System.out.print(this.getCell()[1] + "/" + labyrinth.getHeight());
-		System.out.print(" ");
+		System.out.print("Coord Pacman : " + this.getCell()[1] + "/" + labyrinth.getHeight() + " ");
 		System.out.print(this.getCell()[0] + "/" + labyrinth.getWidth() + "\n");
 		this.displayCoord();
+		this.displayCell();
 		System.out.println("Score = " + game.getScore());
 		/* ################# */
 
@@ -36,54 +38,54 @@ public class Pacman extends Entity {
 		switch (commande) {
 		case LEFT:
 			if (this.getCell()[0] == 0) {
-				this.setX(labyrinth.getWidth() * 20); // Le joueur est a la limite gauche -> TP a droite
+				this.setX(labyrinth.getWidth() * WIDTH); // Le joueur est a la limite gauche -> TP a droite
 			}
 //			x -= 20;
-			this.setX(this.getX() - 20);
+			this.setX(this.getX() - WIDTH);
 			celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
 			if ((celltype > 5 && game.getFlyTime() == 0) || (celltype == 6)) {
 //				x += 20;
-				this.setX(this.getX() + 20);
+				this.setX(this.getX() + WIDTH);
 			}
 			break;
 
 		case RIGHT:
 			if (this.getCell()[0] == labyrinth.getWidth() - 1) { // Le joueur est a la limite droite -> TP a gauche
 //				x = -20;
-				this.setX(-20);
+				this.setX(-WIDTH);
 			}
 //			x += 20;
-			this.setX(this.getX() + 20);
+			this.setX(this.getX() + WIDTH);
 			celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
 			if ((celltype > 5 && game.getFlyTime() == 0) || (celltype == 6)) {
 //				x -= 20;
-				this.setX(this.getX() - 20);
+				this.setX(this.getX() - WIDTH);
 			}
 			break;
 
 		case UP:
 			if (this.getCell()[1] == 0) {
-				this.setY(labyrinth.getHeight() * 20); // Le joueur est a la limite haute -> TP en bas
+				this.setY(labyrinth.getHeight() * HEIGHT); // Le joueur est a la limite haute -> TP en bas
 			}
 //			y -= 20;
-			this.setY(getY() - 20);
+			this.setY(getY() - HEIGHT);
 			celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
 			if ((celltype > 5 && game.getFlyTime() == 0) || (celltype == 6)) {
 //				y += 20;
-				this.setY(getY() + 20);
+				this.setY(getY() + HEIGHT);
 			}
 			break;
 
 		case DOWN:
 			if (this.getCell()[1] == labyrinth.getHeight() - 1) {
-				this.setY(-20); // Le joueur est a la limite basse -> TP en haut
+				this.setY(-HEIGHT); // Le joueur est a la limite basse -> TP en haut
 			}
 //			y += 20;
-			this.setY(getY() + 20);
+			this.setY(getY() + HEIGHT);
 			celltype = labyrinth.getCellType(this.getCell()[1], this.getCell()[0]);
 			if ((celltype > 5 && game.getFlyTime() == 0) || (celltype == 6)) {
 //				y -= 20;
-				this.setY(getY() - 20);
+				this.setY(getY() - HEIGHT);
 			}
 			break;
 		default: // IDLE

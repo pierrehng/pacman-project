@@ -1,6 +1,8 @@
 package model;
 
 import engine.Cmd;
+import static model.PacmanPainter.HEIGHT;  // Importation statique de HEIGHT = 20
+import static model.PacmanPainter.WIDTH;  // Importation statique de WIDTH = 20
 import java.util.Random;
 
 public class Ghost extends Entity {
@@ -8,15 +10,14 @@ public class Ghost extends Entity {
 	private Boolean show;
 	private int skill; // Inversement proportionnel a la probabilite qu'il se trompe de chemin
 	private int extraSlowness;
-
+	private String commandeGhost = "IDLE";
+	
 	public Ghost(int x0, int y0, Boolean show, int skill) {
 		super("Ghost", x0, y0);
 		this.show = show;
 		this.skill = skill;
 		this.extraSlowness = 0;
 	}
-
-	private String commandeGhost = "IDLE";
 
 	// Fonction auxiliaire pour le choix de la commmande du fantome
 	// Determine si un String appartient ou non a un String[]
@@ -175,26 +176,26 @@ public class Ghost extends Entity {
 				if (this.getCell()[0] == 0) { // A GARDER
 					// x = (labyrinth.getWidth()) * 20; // Le ghost est a la limite gauche -> TP a
 					// droite
-					this.setX(labyrinth.getWidth() * 20); // Le ghost est a la limite gauche -> TP a droite
+					this.setX(labyrinth.getWidth() * WIDTH); // Le ghost est a la limite gauche -> TP a droite
 				}
 				// x -= 20;
-				this.setX(this.getX() - 20);
+				this.setX(this.getX() - WIDTH);
 				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
 					// x += 20;
-					this.setX(this.getX() + 20);
+					this.setX(this.getX() + WIDTH);
 				}
 				break;
 
 			case "RIGHT":
 				if (this.getCell()[0] == labyrinth.getWidth() - 1) { // Le ghost est a la limite droite -> TP a gauche
 					// x = -20;
-					this.setX(-20);
+					this.setX(-WIDTH);
 				}
 				// x += 20;
-				this.setX(this.getX() + 20);
+				this.setX(this.getX() + WIDTH);
 				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
 					// x -= 20;
-					this.setX(this.getX() - 20);
+					this.setX(this.getX() - WIDTH);
 				}
 				break;
 
@@ -202,27 +203,27 @@ public class Ghost extends Entity {
 				if (this.getCell()[1] == 0) {
 					// y = (labyrinth.getHeight()) * 20; // Le ghost est a la limite haute -> TP en
 					// bas
-					this.setY(labyrinth.getHeight() * 20); // Le ghost est a la limite haute -> TP en bas
+					this.setY(labyrinth.getHeight() * HEIGHT); // Le ghost est a la limite haute -> TP en bas
 				}
 				// y -= 20;
-				this.setY(getY() - 20);
+				this.setY(getY() - HEIGHT);
 				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
 					// y += 20;
-					this.setY(getY() + 20);
+					this.setY(getY() + HEIGHT);
 				}
 				break;
 
 			case "DOWN":
 				if (this.getCell()[1] == labyrinth.getHeight() - 1) {
 					// y = -20; // Le ghost est a la limite basse -> TP en haut
-					this.setY(-20); // Le ghost est a la limite basse -> TP en haut
+					this.setY(-HEIGHT); // Le ghost est a la limite basse -> TP en haut
 				}
 				// y += 20;
-				this.setY(getY() + 20);
+				this.setY(getY() + HEIGHT);
 
 				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
 					// y -= 20;
-					this.setY(getY() - 20);
+					this.setY(getY() - HEIGHT);
 				}
 				break;
 			default: // IDLE

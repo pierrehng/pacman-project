@@ -1,6 +1,8 @@
 package model;
 
 import engine.Cmd;
+import static model.PacmanPainter.HEIGHT;  // Importation statique de HEIGHT = 20
+import static model.PacmanPainter.WIDTH;  // Importation statique de WIDTH = 20
 
 /**
  * Super classe Entity Sous classe : Pacman, Ghost
@@ -59,7 +61,7 @@ public class Entity {
 	 * Affiche les coordonnees de la cellule de l'entite sur le labyrinthe
 	 */
 	public void displayCell() {
-		System.out.println("(ligne,colonne) = (" + this.x + "," + this.y + ")");
+		System.out.println("(ligne,colonne) = (" + this.x / WIDTH + "," + this.y / HEIGHT + ")");
 	}
 
 	@Override

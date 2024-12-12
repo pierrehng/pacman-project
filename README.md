@@ -6,7 +6,8 @@ Ce jeu est un reboot de Pacman réalisé dans le cadre d'un projet scolaire.
 
 ## Lancement du jeu
 
-Pour ouvrir le jeu, depuis un terminal Windows :
+Pour ouvrir le jeu, il faut que vous disposiez de Maven sur votre machine.
+Ouvrir le terminal et cloner l'url du dépot gitlab du projet.
 
 ### 1. Trouver le bon fichier 
 Se placer dans le dossier pacman-project-new\pacman-project\target (qui contient le fichier .jar) avec la commande cd, 
@@ -16,7 +17,8 @@ Exemple : cd C:\Users\nomUtilisateur\Downloads\pacman-project-new\pacman-project
 
 ### 2. Exécuter le fichier .jar avec Java
 Exécuter la commande :
-java -jar pacman-project-0.0.1-SNAPSHOT.jar
+java -jar pacman-project-1.0.0.jar
+
 
 ## Déplacement
 

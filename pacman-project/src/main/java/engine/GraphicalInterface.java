@@ -14,7 +14,7 @@ public class GraphicalInterface {
 	 * le Panel pour l'afficheur
 	 */
 	private DrawingPanel panel;
-	
+
 	private JFrame f;
 
 	/**

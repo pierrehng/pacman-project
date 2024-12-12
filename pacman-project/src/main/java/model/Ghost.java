@@ -38,10 +38,11 @@ public class Ghost extends Entity {
 
 		if (gx >= 1 && gx <= 24 & gy >= 1 && gy <= 23) {
 
-			// On commence par determiner les directions illegales : pas de retour en arriere / mur / sortie de carte
-			
+			// On commence par determiner les directions illegales : pas de retour en
+			// arriere / mur / sortie de carte
+
 			// Retour en arriere = direction illegale
-			String[] illegalDir = {"IDLE", "IDLE", "IDLE", "IDLE", "IDLE"};
+			String[] illegalDir = { "IDLE", "IDLE", "IDLE", "IDLE", "IDLE" };
 
 			if (commandeActuelle == "UP") {
 				illegalDir[0] = "DOWN";
@@ -56,16 +57,16 @@ public class Ghost extends Entity {
 			}
 
 			// Cas bord de carte ou mur = direction illegale
-			if (labyrinth.getCellType(gy,gx+1) > 7 || gx+1>=24) {
+			if (labyrinth.getCellType(gy, gx + 1) > 7 || gx + 1 >= 24) {
 				illegalDir[1] = "RIGHT";
 			}
-			if (labyrinth.getCellType(gy+1,gx) > 7 || gy+1>=23) {
+			if (labyrinth.getCellType(gy + 1, gx) > 7 || gy + 1 >= 23) {
 				illegalDir[2] = "DOWN";
 			}
-			if (labyrinth.getCellType(gy,gx-1) > 7 || gx-1<=0) {
+			if (labyrinth.getCellType(gy, gx - 1) > 7 || gx - 1 <= 0) {
 				illegalDir[3] = "LEFT";
 			}
-			if (labyrinth.getCellType(gy-1,gx) > 7 || gy-1<=0) {
+			if (labyrinth.getCellType(gy - 1, gx) > 7 || gy - 1 <= 0) {
 				illegalDir[4] = "UP";
 			}
 
@@ -149,8 +150,7 @@ public class Ghost extends Entity {
 				}
 			}
 			return "IDLE"; // ne devrait pas se produire sauf bug
-			}
-		else {
+		} else {
 			return "IDLE"; // Cas ou le fantome est a l'extremite de la carte
 		}
 	}
@@ -180,7 +180,7 @@ public class Ghost extends Entity {
 				// x -= 20;
 				this.setX(this.getX() - 20);
 				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
-	//				x += 20;
+					// x += 20;
 					this.setX(this.getX() + 20);
 				}
 				break;
@@ -193,7 +193,7 @@ public class Ghost extends Entity {
 				// x += 20;
 				this.setX(this.getX() + 20);
 				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
-	//				x -= 20;
+					// x -= 20;
 					this.setX(this.getX() - 20);
 				}
 				break;
@@ -207,7 +207,7 @@ public class Ghost extends Entity {
 				// y -= 20;
 				this.setY(getY() - 20);
 				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
-	//				y += 20;
+					// y += 20;
 					this.setY(getY() + 20);
 				}
 				break;
@@ -221,7 +221,7 @@ public class Ghost extends Entity {
 				this.setY(getY() + 20);
 
 				if (labyrinth.getCellType(this.getCell()[1], this.getCell()[0]) > 7) {
-	//				y -= 20;
+					// y -= 20;
 					this.setY(getY() - 20);
 				}
 				break;
@@ -244,7 +244,7 @@ public class Ghost extends Entity {
 	public void setExtraSlowness(int extraSlownessValue) {
 		this.extraSlowness = extraSlownessValue;
 	}
-	
+
 	public int getExtraSlowness() {
 		return this.extraSlowness;
 	}
@@ -270,14 +270,13 @@ public class Ghost extends Entity {
 			}
 		}
 	}
-	
-	
+
 	// Fantome au contact d'un piege ?
 	public void verifTrap(PacmanGame game, Labyrinth labyrinth) {
 		int[] posGhost = this.getCell();
 		int gx = posGhost[0];
 		int gy = posGhost[1];
-		if (labyrinth.getCellType(gy, gx) == -2){
+		if (labyrinth.getCellType(gy, gx) == -2) {
 			this.setExtraSlowness(12);
 			labyrinth.setCellType(gy, gx, 0);
 		}

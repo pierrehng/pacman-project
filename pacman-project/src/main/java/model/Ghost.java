@@ -118,7 +118,7 @@ public class Ghost extends Entity {
 			int erreur = 0;
 
 			// Erreur desactivee si les fantomes doivent sortir du spawner
-			if (game.getTime() > 30 && game.getTime() < 100) { // Les fantomes doivent sortir du spawner
+			if (game.getTime() > 30 && game.getTime() < 70) { // Les fantomes doivent sortir du spawner
 				prio[0] = "UP";
 				prio[1] = "LEFT";
 				prio[2] = "RIGHT";
@@ -264,10 +264,6 @@ public class Ghost extends Entity {
 			if (px == gx && py == gy && game.getIframes() == 0) {
 				game.loseLife();
 				game.setIframes(15);
-				// problème de détection quand les fantomes et pacman échange de place
-				// faire une détectection sur position avant vs position mtn
-				// Comment on a accès à la position précédente ?
-
 			}
 		}
 	}

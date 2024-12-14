@@ -1,0 +1,29 @@
+Sprint review 4
+
+Objectif du sprint :
+Obtenir une version finale du jeu
+
+La version du jeu à laquelle nous sommes parvenus correspond aux attentes fixées initialement.
+
+Détails :
+
+• Les bugs relatifs à la génération des fantômes ont été corrigés.
+• Un affichage des commandes utilisables a été mis en place sur l'emplacement vide du menu
+
+• Le système de détection des collisions et le compteur de vies ont été développés
+
+• Deux pouvoirs ont été créés (piège : ralentit un fantôme jusqu'à la fin du niveau, échelle : Pac-Man traverse temporairement les murs)
+• Le jeu propose 9 cartes différentes (contre 4 à la fin du sprint 3)
+
+• L'interface montre le nombre de vie et la présence ou non d'un piège dans la réserve
+• Les fantômes sont carbonisés quand ils déclenchent un piège
+• Un effet visuel a été ajouté sur les pièces et les décorations
+• Pac-Man change d'apparence lorsqu'il possède le pouvoir échelle
+• Le score final est affiché sur l'écran de défaite
+
+• Le code de création des fantômes a été amélioré pour être plus polyvalent
+• Trois niveaux de difficulté peuvent être appliqués selon le score de la partie en cours
+
+• Un diagramme de classe expliquant la structure du projet a été créé
+
+

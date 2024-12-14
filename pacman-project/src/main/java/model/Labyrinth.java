@@ -260,7 +260,6 @@ public class Labyrinth {
 
 		Random rand = new Random();
 		int mapID = rand.nextInt(allMaps.length); // Tirage numero map
-		mapID = 8;
 		this.map = allMaps[mapID]; // Map retenue
 		this.name = allNames[mapID];
 

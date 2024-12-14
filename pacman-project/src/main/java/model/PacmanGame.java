@@ -124,7 +124,7 @@ public class PacmanGame implements Game {
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 7); // Franchissable par
 																								// fantomes seulement
-			} else if (this.time == 100 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
+			} else if (this.time == 70 && this.inLevel == true) { // Spawn verrouille pour le reste de la partie
 				int[] coordonnees_gene = this.labyrinth.getSpawnerCell();
 				this.labyrinth.setCellType(coordonnees_gene[1] - 2, coordonnees_gene[0], 8);
 			}

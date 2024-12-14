@@ -23,7 +23,7 @@ Exemple de commandes :
 - mvn clean install
 - java -jar target/pacman-project-1.1.0.jar
 
-C'est à vous de jouer !!! 
+C'est à vous de jouer ! 
 
 ## Déplacement
 
@@ -117,7 +117,8 @@ Le score de la partie en cours sera toujours affiché à cet emplacement.
 Il retombe à 0 lorsque vous perdez ou quand vous utilisez la touche M pour revenir au menu principal.
 
 #### 11. Extrémité accessible
-Lorsqu'une extrémité de la carte est accessible via un chemin, vous pouvez suivre ce chemin et sortir de la carte pour réapparaître de l'autre côté. Par exemple, en sortant par la gauche, vous arriverez tout à droite de la grille, à la même hauteur que quand vous l'avez quittée.
+Lorsqu'une extrémité de la carte est accessible via un chemin, vous pouvez suivre ce chemin et sortir de la carte pour réapparaître de l'autre côté. 
+Par exemple, en sortant par la gauche, vous arriverez tout à droite de la grille, à la même hauteur que quand vous l'avez quittée.
 
 ## Crédits
 

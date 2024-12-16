@@ -332,6 +332,7 @@ public class PacmanGame implements Game {
 		for (int i = 0; i < ghosts.length; i++) { // On cache les fantomes
 			ghosts[i].setShow(false);
 		}
+		this.score = 0;
 		this.lives = 2;
 		this.trap = 0;
 		this.startMenu();

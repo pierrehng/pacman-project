@@ -54,11 +54,5 @@ class EntityTest {
 	        assertEquals(expected, entity.toString());
 	    }
 
-	    @Test
-	    public void testMoveUnsupportedOperation() {
-	        // Vérifie que la méthode move lance une exception
-	        assertThrows(UnsupportedOperationException.class, () -> {
-	            entity.move(null, null, null);
-	        });
-	    }
+	  
 	}

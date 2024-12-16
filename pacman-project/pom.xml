@@ -10,9 +10,27 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>pacman-project</groupId>
   <artifactId>pacman-project</artifactId>
-  <version>1.2.2</version>
+  <version>1.2.3</version>
   <name>PACMAN Project</name>
   <description>Projet de développement du jeu Pacman</description>
+  
+	 <dependencies>
+	    <!-- JUnit 5 API -->
+	    <dependency>
+	        <groupId>org.junit.jupiter</groupId>
+	        <artifactId>junit-jupiter</artifactId>
+	        <version>5.10.0</version>
+	        <scope>test</scope>
+	    </dependency>
+	
+	    <!-- Optionnel : Rétrocompatibilité JUnit 4 -->
+	    <dependency>
+	        <groupId>org.junit.vintage</groupId>
+	        <artifactId>junit-vintage-engine</artifactId>
+	        <version>5.10.0</version>
+	        <scope>test</scope>
+	    </dependency>
+	</dependencies>
   
   <build>
         <plugins>
@@ -30,4 +48,11 @@
             </plugin>
         </plugins>
     </build>
+    
+    <!--- <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-commons</artifactId>
+            <version>1.5.2</version>
+ </dependency>
+ 	-->
 </project>

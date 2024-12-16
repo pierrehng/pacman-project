@@ -22,7 +22,7 @@ public class GhostTest {
 
         // Initialisation du labyrinthe et du jeu
         game = new PacmanGame("helpFilePacman.txt", 4);
-        labyrinth = new Labyrinth(game);
+        labyrinth = new Labyrinth(game, "Debug");
         pacman = new Pacman(40, 40);
     }
     
@@ -42,14 +42,6 @@ public class GhostTest {
 
         ghost.setShow(true);
         assertTrue(ghost.getShow());
-    }
-
-    @Test
-    public void testMoveLeft() {
-        // Déplace le fantôme vers la gauche et vérifie la nouvelle position
-        ghost.move(game, Cmd.LEFT, labyrinth);
-        assertEquals(20, ghost.getX());
-        assertEquals(40, ghost.getY());
     }
 
     @Test

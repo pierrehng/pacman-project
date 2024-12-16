@@ -26,8 +26,8 @@ public class PacmanTest {
     @Test
     public void testInitialPosition() {
         // Vérifie que la position initiale de Pacman est correcte
-        assertEquals(40, pacman.getX());
-        assertEquals(40, pacman.getY());
+        assertEquals(40, pacman.getX(), "X Pacman");
+        assertEquals(40, pacman.getY(), "Y Pacman");
     }
 
     @Test

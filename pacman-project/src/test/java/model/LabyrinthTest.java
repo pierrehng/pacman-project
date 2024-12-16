@@ -34,10 +34,12 @@ public class LabyrinthTest {
     @Test
     public void testGetSpawnerCell() {
         // Vérifie que les coordonnées du spawner sont correctement retournées
+    	labyrinth = new Labyrinth(game, "Debug");
         int[] spawner = labyrinth.getSpawnerCell();
         assertNotNull(spawner, "Le spawner ne devrait pas être null.");
-        assertEquals(13, spawner[0], "La coordonnée X du spawner devrait être 13.");
-        assertEquals(12, spawner[1], "La coordonnée Y du spawner devrait être 12.");
+        // 3 21 ou 3 21 positions des spawners
+        assertEquals(21, spawner[0], "La coordonnée X du spawner devrait être 21.");
+        assertEquals(3, spawner[1], "La coordonnée Y du spawner devrait être 3.");
     }
 
     @Test

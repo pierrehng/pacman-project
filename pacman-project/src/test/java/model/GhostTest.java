@@ -1,9 +1,12 @@
 package model;
 
+import engine.Cmd;
+
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import engine.Cmd;
+
 
 public class GhostTest {
 
@@ -22,7 +25,8 @@ public class GhostTest {
         labyrinth = new Labyrinth(game);
         pacman = new Pacman(40, 40);
     }
-
+    
+    
     @Test
     public void testInitialPosition() {
         // Vérifie la position initiale du fantôme

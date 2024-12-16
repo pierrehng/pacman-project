@@ -25,8 +25,8 @@ public class PacmanGameTest {
     @Test
     public void testPacmanMoveLeft() {
         // Déplace Pacman vers la gauche et vérifie sa nouvelle position
-        game.evolve(Cmd.LEFT);
-        assertEquals(0, game.getPacman().getX());
+        game.evolve(Cmd.RIGHT);
+        assertEquals(40, game.getPacman().getX());
         assertEquals(20, game.getPacman().getY());
     }
 

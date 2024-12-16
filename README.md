@@ -12,7 +12,7 @@ Ouvrir le terminal et cloner l'url du dépot gitlab du projet.
 ### 1. Compiler et executer dans le terminal 
 Se placer dans le dossier pacman-project\pacman-project en fonction de l'emplacement de ce fichier sur votre ordinateur. 
 Installer le projet avec Maven.
-Lancer le fichier jar suivant pour executer le projet : target/pacman-project-1.0.0.jar
+Lancer le fichier jar suivant pour executer le projet : target/pacman-project-1.3.0.jar
 
 Exemple de commandes : 
 
@@ -21,7 +21,7 @@ Exemple de commandes :
 - cd pacman-project
 - cd pacman-project
 - mvn clean install
-- java -jar target/pacman-project-1.1.0.jar
+- java -jar target/pacman-project-1.3.0.jar
 
 C'est à vous de jouer ! 
 

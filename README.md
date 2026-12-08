@@ -7,7 +7,7 @@ Ce jeu est un reboot de Pacman réalisé dans le cadre d'un projet scolaire.
 ## Lancement du jeu
 
 Pour ouvrir le jeu, il faut que vous disposiez du logiciel Maven sur votre machine. Vous pouvez vérifier la présence de Maven sur votre machine dans un terminal avec la commande mvn -v.
-Ouvrir le terminal et cloner l'url du dépot gitlab du projet.
+Ouvrir le terminal et cloner l'url du dépot GitHub du projet.
 
 ### 1. Compiler et executer dans le terminal 
 Se placer dans le dossier pacman-project\pacman-project en fonction de l'emplacement de ce fichier sur votre ordinateur. 

@@ -17,7 +17,7 @@ Lancer le fichier jar suivant pour executer le projet : target/pacman-project-1.
 Exemple de commandes : 
 
 - mvn -v
-- git clone https://gitlab.univ-lorraine.fr/e8450u/pacman-project.git
+- git clone https://github.com/pierrehng/pacman-project.git
 - cd pacman-project
 - cd pacman-project
 - mvn clean install
